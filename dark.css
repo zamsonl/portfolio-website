@@ -127,3 +127,11 @@ html{scrollbar-gutter:stable}
 /* AI toolkit marks. */
 .ai-tools .ai-logo-codex{filter:brightness(0) invert(1);opacity:1}
 .ai-tools img[src$="qwen-logo-transparent.png"]{filter:none;border-radius:0;background:none}
+
+/* The AI project stays within the existing portfolio section. */
+.ai-project{margin-top:1.75rem;padding:1.5rem;background:#18151e;border-radius:.875rem;scroll-margin-top:7rem}
+.ai-project h3{font-size:clamp(1.125rem,2vw,1.375rem);line-height:1.25;letter-spacing:-.03em;font-weight:500;margin:0 0 1rem}
+.claude-copy .ai-project p{font-size:.875rem;line-height:1.85;color:var(--muted)}
+.ai-project-link{margin-top:1.125rem;font-size:.8125rem;line-height:1.5;min-height:2.75rem;max-width:100%;gap:.625rem}
+.ai-project-link .icon{flex:none}
+@media(max-width:40rem){.ai-project{padding:1.25rem}.ai-project-link{align-items:center}}
