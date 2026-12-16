@@ -13,28 +13,6 @@ Select any of the four miniatures to change the specimen and its lighting. These
 
 Select the case to open the specimen’s notes. The RAT, ransomware and infostealer notes also include simulated event replays. To turn the case, drag it or focus it and press the left and right keys. Home restores the original view. Select a miniature again to reset the angle and repeat its short animation.
 
-The scene uses Three.js geometry, a custom WebGL 2 renderer and local assets. The source lives under `scene/`. The renderer builds the case once and loads each specimen on first use. Rendering pauses when the case is off screen. The introductory animation respects reduced motion. Browsers without WebGL 2 show the corresponding still image.
-
-The bundled script is included. After changing the 3D source, rebuild it from the project root.
-
-```sh
-npm install --no-save --package-lock=false three@0.180.0 esbuild@0.25.12
-npx esbuild scene/sandbox.js --bundle --format=iife --minify --outfile=assets/sandbox.js
-```
-
-For each specimen the `assets/` folder contains a `*-case.webp` fallback and a `*-mini.webp` thumbnail. Update both renders and `share.jpg` when changing the scene. The Three.js licence is in `assets/three-LICENSE.txt`.
-
-## Work and case studies
-
-The homepage opens with the glass case and the Malware lab project selected below it. Select a specimen to open its case study. The red lighting fades when you scroll away or click elsewhere. Select Malware research in the project list to see the blue radar and two investigations.
-
-- `#purple` opens the work section. `#samples` lists the three lab write-ups.
-- `#aiqou` opens the VS Code extension audit and `#installer` opens the incident timeline.
-- `#case-soc` shows the Palmgold monitoring setup. The dashboards under `demos/` use simulated data.
-- `#skills` groups the tools and projects by skill. The links open the relevant case study, screenshot or certificate.
-
-Edit the project templates in `index.html`. The `data-show` attribute points to a template prefixed with `story-`. The monitoring diagram and incident timeline each use a shared template. Update both résumé PDFs together when replacing `assets/Zamson-Lim-Resume.pdf`.
-
 ## Credits
 
 Host Grotesk and JetBrains Mono are self-hosted with licences in `assets/fonts/`. The monitoring section uses the [Wazuh logo](https://wazuh.com/uploads/2026/06/wazuh-logo-square.png) and the [Proxmox media kit](https://proxmox.com/en/about/company-details/media-kit).
