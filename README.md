@@ -1,11 +1,5 @@
 # Zamson Lim · Cybersecurity portfolio
 
-Open `index.html` locally or serve the project root at [localhost](http://127.0.0.1:4173/) with the following command.
-
-```sh
-python -m http.server 4173 --bind 127.0.0.1
-```
-
 ## The sandbox
 
 Select any of the four miniatures to change the specimen and its lighting. These filenames are labels for illustrations. The portfolio contains no executable samples.
