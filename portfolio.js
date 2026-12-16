@@ -223,8 +223,9 @@ function frameResearch(behavior) {
   target.scrollIntoView({behavior, block:'start'});
 }
 tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => {
+  tab.addEventListener('click', event => {
     selectProject(index);
+    if (tab.id === 'tab-lab') revealLab(tab, event);
     if (tab.id === 'tab-research') frameResearch(reduceMotion.matches ? 'instant' : 'smooth');
   });
   tab.addEventListener('keydown', event => {

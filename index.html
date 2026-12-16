@@ -266,12 +266,6 @@
 
   <template id="story-lab" data-category="01 / The lab">
     <h2 id="story-title">Purple team</h2>
-    <p>I run both sides: write the attack, then go and catch it. Writing the tooling myself is the only way I trust what a rule is really matching on.</p>
-    <ol class="phases"><li>Build my own tooling</li><li>Detonate it in an isolated lab</li><li>Watch what the sensors miss</li><li>Turn the gap into a detection rule</li></ol>
-    <h3 id="rust">Rust sample</h3>
-    <p>I tested a ransomware simulation against a folder of decoy files. The first detection rule also picked up routine overnight scans.</p>
-    <div data-fragment="rust-findings"></div>
-    <div class="more"><button class="inline" data-show="samples" data-lab-theme>Explore the samples</button></div>
     <h3 id="framework">A C2 framework I wrote</h3>
     <p>I wrote my command-and-control framework in C++ and the server listener in Python. Building both gave me a way to compare what I saw in the operator console with what the endpoint and network logs recorded.</p>
     <p>I ran it only in an isolated lab, with authorization, to see what my detections would actually catch. Running the listener behind a tunnel and then hunting the same traffic from the SIEM is where my beacon rules came from.</p>
@@ -310,6 +304,13 @@
     </details>
     <h3>What it doesn’t catch</h3>
     <ul><li>Normal use of the same tunnel service. Anything on the network using that provider on port 443 matches too, so an alert means “check this host”, not confirmed C2.</li><li>Slow or jittered beacons. My implant checked in on a fixed interval. A beacon that calls home less often, or at random gaps, stays under six in a minute.</li><li>A plain implant to a clean cloud server. The rule keys on the tunnel provider’s addresses, so a bare HTTPS beacon to an ordinary cloud IP was missed. The tunnel was the signature, not the beacon.</li><li>Which machine it is. The firewall reported one shared address, and that is what the rule groups on. Naming the host took DNS.</li></ul>
+    <h3>How I test my rules</h3>
+    <p>I run both sides: write the attack, then go and catch it. Writing the tooling myself is the only way I trust what a rule is really matching on.</p>
+    <ol class="phases"><li>Build my own tooling</li><li>Detonate it in an isolated lab</li><li>Watch what the sensors miss</li><li>Turn the gap into a detection rule</li></ol>
+    <h3 id="rust">Rust sample</h3>
+    <p>I tested a ransomware simulation against a folder of decoy files. The first detection rule also picked up routine overnight scans.</p>
+    <div data-fragment="rust-findings"></div>
+    <div class="more"><button class="inline" data-show="samples" data-lab-theme>Explore the samples</button></div>
     <h3 id="awareness">Could you spot the phishing page?</h3>
     <p>During my internship, I built a lookalike login page for a phishing awareness exercise. It could log keystrokes, so even typing a password without pressing Log in could expose it.</p>
     <p>I wanted people to compare the web address with the real one before typing anything. A single swapped character can lead to a different site. That’s the idea behind typosquatting.</p>
