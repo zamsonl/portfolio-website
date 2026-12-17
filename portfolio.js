@@ -158,9 +158,10 @@ function markSection() {
   const tops = sections.map(el => el.getBoundingClientRect().top);
   const idx = bottom ? sections.length - 1 : tops.findLastIndex(top => top <= innerHeight * .35);
   paintBackdrop(tops, bottom);
+  window.paintScenes?.(tops, bottom);
   nav.classList.toggle('scrolled', scrollY > 12);
   const current = sections[idx]?.id === 'work'
-    ? ({'tab-lab':'purple','tab-research':'research','tab-ezforge':'projects','tab-models':'claude'})[one('.project-list [aria-selected=true]').id]
+    ? ({'tab-lab':'purple','tab-research':'research','tab-ezforge':'projects','tab-models':'ai-workflow'})[one('.project-list [aria-selected=true]').id]
     : sections[idx]?.id;
   if (active === current) return;
   active = current;
@@ -457,6 +458,7 @@ const bookmarks = new Map([
   ['#rule', ['work', 'lab', 'lab', 'rule']],
   ['#samples', ['work', 'lab', 'samples']],
   ['#projects', ['work', 'ezforge', 'ezforge']],
+  ['#ai-workflow', ['work', 'models', 'models']],
   ['#claude', ['work', 'models', 'models']],
   ['#skills', ['about', null, 'skills']],
   ['#case-purple', ['work', 'lab', 'lab']],
@@ -475,7 +477,7 @@ function followBookmark() {
   if (!target) return;
   const [section, project, details, part] = target;
   if (project) selectProject(tabs.indexOf(document.getElementById('tab-' + project)));
-  document.getElementById(section).scrollIntoView({behavior:'instant'});
+  document.getElementById(section).scrollIntoView({behavior:details || reduceMotion.matches ? 'instant' : 'smooth'});
   if (project === 'research') frameResearch('instant');
   if (details) showStory(details, null, part);
 }
@@ -486,8 +488,10 @@ addEventListener('hashchange', () => {
 });
 document.addEventListener('click', event => {
   const anchor = event.target.closest('a[href^="#"]');
-  if (anchor && anchor.hash === location.hash && bookmarks.has(anchor.hash)) {
+  if (anchor && bookmarks.has(anchor.hash) && !event.defaultPrevented &&
+      !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
+    if (location.hash !== anchor.hash) history.pushState(null, '', anchor.hash);
     followBookmark();
   }
 });

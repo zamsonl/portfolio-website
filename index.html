@@ -1,7 +1,10 @@
 <!doctype html>
-<html lang="en" data-radius="round">
+<html lang="en" data-type="software" data-motion="live" data-radius="round">
 <head>
   <meta charset="utf-8">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#080d16">
   <title>Zamson Lim — malware research, development and analysis</title>
@@ -14,9 +17,14 @@
   <meta property="og:image" content="https://zamsonl.github.io/portfolio-website/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="portfolio.css">
-  <script src="portfolio.js" defer></script>
-  <script src="assets/sandbox.js" defer></script>
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="portfolio.css?v=3">
+  <link rel="stylesheet" href="assets/scenes.css">
+  <script type="module" src="assets/motion/motion.js"></script>
+  <script type="module" src="assets/moments/moments.js"></script>
+  <script src="assets/scenes.js" defer></script>
+  <script src="portfolio.js?v=3" defer></script>
+  <script src="assets/sandbox.js?v=3" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true" style="display:none">
@@ -31,7 +39,7 @@
     <div class="wrap">
       <a href="#top" class="skip-link">Skip to content</a>
       <a href="#top" class="home-link">Home</a>
-      <nav class="nav__links" id="navigation" aria-label="Primary"><a href="#purple">Purple team</a><a href="#samples">Samples</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#claude">AI workflow</a><a href="#about">About</a></nav>
+      <nav class="nav__links" id="navigation" aria-label="Primary"><a href="#purple">Purple team</a><a href="#samples">Samples</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#ai-workflow">AI workflow</a><a href="#about">About</a></nav>
       <div class="nav__actions">
         <a class="contact-link" href="#contact">Contact</a>
         <button class="nav__toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
@@ -39,7 +47,7 @@
     </div>
   </header>
   <main id="top" tabindex="-1">
-    <section class="hero" aria-labelledby="name">
+    <section class="hero" data-enter aria-labelledby="name">
       <div class="wrap">
         <div class="hero-text">
           <div class="hero__text">
@@ -51,10 +59,11 @@
               <a class="resume-link" download="Zamson-Lim-Resume.pdf" href="assets/Zamson-Lim-Resume.pdf">Download résumé</a>
             </div>
           </div>
-          <figure class="sandbox" aria-label="Malware sandbox simulation">
+          <figure class="sandbox" data-enter-media aria-label="Malware specimens">
             <button class="stage" data-show="lab" aria-label="Inspect RAT.dll" aria-describedby="stage-hint">
-              <img src="assets/rat-case.webp" width="1380" height="1306" fetchpriority="high" alt="A spiked virus with a glowing red core floats inside a glass case labelled RAT.dll" draggable="false">
-              <canvas hidden aria-hidden="true"></canvas>
+              <span class="dial" aria-hidden="true"></span>
+              <img src="assets/rat-case.webp?v=3" width="2400" height="2400" fetchpriority="high" alt="A spiked virus with a glowing red core floats inside a glass case labelled RAT.dll" draggable="false">
+              <video hidden muted playsinline preload="metadata" disablepictureinpicture aria-hidden="true"></video>
             </button>
             <figcaption>
               <div class="families" role="group" aria-label="Choose a malware family" hidden>
@@ -76,19 +85,22 @@
 
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="wrap">
-        <h2 id="work-title">Explore the work</h2>
+        <div class="work-heading" id="purple">
+          <h2 id="work-title">Explore the work</h2>
+          <canvas class="waveform" aria-hidden="true"></canvas>
+        </div>
         <div class="work-intro"><p>The part of security I actually enjoy is purple team work. I build my own tooling — a C2 framework and malware samples — detonate it in an isolated lab, watch what the sensors pick up and what they miss, and turn the gap into a detection rule.</p><p>I spent my internship at Palmgold Management building and running their SOC, which gave me somewhere real to test all of this. I’m in my final year of a Computer Science (Cyber Security) degree at Asia Pacific University.</p></div>
-        <div class="projects">
+        <div class="projects" id="projects">
           <div class="project-list" role="tablist" aria-label="Choose a project" aria-orientation="vertical">
-            <button role="tab" id="tab-lab" aria-selected="true" aria-controls="panel-lab" tabindex="0"><span><b>Malware lab</b><small>Purple team</small></span></button>
-            <button role="tab" id="tab-research" aria-selected="false" aria-controls="panel-research" tabindex="-1"><span><b>Malware research</b><small>Blue team</small></span></button>
-            <button role="tab" id="tab-ezforge" aria-selected="false" aria-controls="panel-ezforge" tabindex="-1"><span><b>Website design</b><small>Client work</small></span></button>
-            <button role="tab" id="tab-models" aria-selected="false" aria-controls="panel-models" tabindex="-1"><span><b>Local AI</b><small>AI workflow</small></span></button>
-            <button role="tab" id="tab-dashboards" aria-selected="false" aria-controls="panel-dashboards" tabindex="-1"><span><b>SOC dashboards</b><small>SOC operations</small></span></button>
+            <button role="tab" id="tab-lab" aria-selected="true" aria-controls="panel-lab" tabindex="0"><span><b>Malware lab</b><small>Purple team</small></span><img class="project-object" src="assets/lab-object.webp" width="220" height="220" loading="lazy" alt=""></button>
+            <button role="tab" id="tab-research" aria-selected="false" aria-controls="panel-research" tabindex="-1"><span><b>Malware research</b><small>Blue team</small></span><img class="project-object" src="assets/research-object.webp" width="220" height="220" loading="lazy" alt=""></button>
+            <button role="tab" id="tab-ezforge" aria-selected="false" aria-controls="panel-ezforge" tabindex="-1"><span><b>Website design</b><small>Client work</small></span><img class="project-object" src="assets/ezforge-object.webp" width="220" height="220" loading="lazy" alt=""></button>
+            <button role="tab" id="tab-models" aria-selected="false" aria-controls="panel-models" tabindex="-1"><span id="ai-workflow"><b>Local AI</b><small>AI workflow</small></span><img class="project-object" src="assets/models-object.webp" width="220" height="220" loading="lazy" alt=""></button>
+            <button role="tab" id="tab-dashboards" aria-selected="false" aria-controls="panel-dashboards" tabindex="-1"><span><b>SOC dashboards</b><small>SOC operations</small></span><img class="project-object" src="assets/dashboards-object.webp" width="220" height="220" loading="lazy" alt=""></button>
           </div>
           <article class="project" role="tabpanel" id="panel-lab" aria-labelledby="tab-lab">
             <button class="project-art frame lab" data-show="lab" data-part="framework" aria-label="Explore Malware lab"><img src="assets/c2-console-full.png" alt="Help menu in my C2 framework’s operator console" width="1720" height="1487" loading="lazy" decoding="async"></button>
-            <div class="summary"><p>I run both sides: write the attack, then go and catch it. Writing the tooling myself is the only way I trust what a rule is really matching on.</p>
+            <div class="summary" id="samples"><p>I run both sides: write the attack, then go and catch it. Writing the tooling myself is the only way I trust what a rule is really matching on.</p>
               <div><ul class="tags"><li>Wazuh</li><li>Python</li><li>Rust</li><li>C++</li></ul><button class="btn btn--primary" data-show="lab" data-lab-theme>Read case study</button></div>
             </div>
           </article>
@@ -172,7 +184,14 @@
             <button class="btn btn--primary" data-show="palmgold">Explore the experience</button>
           </div>
           <div class="evidence">
-            <div class="employer-logos frame"><img src="assets/palmgold-logo.jpg" width="200" height="200" alt="Palmgold" loading="lazy"><img src="assets/wazuh-logo.png" width="696" height="696" alt="Wazuh" loading="lazy"></div>
+            <button class="soc-model" data-show="palmgold" aria-label="Explore my security monitoring work at Palmgold">
+              <span class="rack">
+                <img src="assets/rack-base.webp" srcset="assets/rack-base-small.webp 696w, assets/rack-base.webp 1140w" sizes="(max-width: 600px) 90vw, 580px" alt="Illustration of a network rack with Palmgold and Wazuh faceplates" width="1140" height="760" loading="lazy">
+                <img src="assets/rack-core.webp" srcset="assets/rack-core-small.webp 696w, assets/rack-core.webp 1140w" sizes="(max-width: 600px) 90vw, 580px" alt="" width="1140" height="760" loading="lazy">
+                <img src="assets/rack-switch.webp" srcset="assets/rack-switch-small.webp 696w, assets/rack-switch.webp 1140w" sizes="(max-width: 600px) 90vw, 580px" alt="" width="1140" height="760" loading="lazy">
+                <img src="assets/rack-cables.webp" srcset="assets/rack-cables-small.webp 696w, assets/rack-cables.webp 1140w" sizes="(max-width: 600px) 90vw, 580px" alt="" width="1140" height="760" loading="lazy">
+              </span>
+            </button>
             <div class="evidence-links">
               <button class="inline" data-zoom="assets/soc-dashboard.png">The dashboard I used every day <svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></button>
               <button class="inline" data-zoom="assets/wazuh-hunting-full.png">Threat hunting: alert levels and ATT&amp;CK coverage <svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></button>
@@ -191,14 +210,14 @@
             <p class="bio-lead">I love researching and developing malware, then detonating samples in an isolated virtual environment to see how they behave.</p>
             <p>I’m in my final year of a BSc in Computer Science (Cyber Security) at Asia Pacific University.</p>
             <p>I’d like to join a team doing purple team work properly, where I can keep building tooling and samples and finding out what the rules miss, and learn from people who have done this at a bigger scale.</p>
-            <div class="actions"><button class="btn btn--primary" data-show="skills">Technical skills</button><button class="btn btn--secondary" data-show="training">Experience, education &amp; certificates</button></div>
+            <div class="actions"><button id="skills" class="btn btn--primary" data-show="skills">Technical skills</button><button class="btn btn--secondary" data-show="training">Experience, education &amp; certificates</button></div>
           </div>
-          <div class="portrait frame"><picture><source media="(max-width: 600px)" srcset="assets/zamson-680.webp"><img src="assets/zamson.jpg" width="1080" height="720" loading="lazy" alt="Zamson Lim" data-source="client" data-subject="Zamson Lim"></picture></div>
+          <div class="pass"><img src="assets/pass.webp" srcset="assets/pass-small.webp 566w, assets/pass.webp 897w" sizes="(max-width: 960px) 265px, 380px" width="897" height="1300" loading="lazy" alt="Zamson Lim" data-source="client" data-subject="Zamson Lim"></div>
         </div>
       </div>
     </section>
   </main>
-  <footer class="closing" id="contact" aria-labelledby="contact-title">
+  <footer class="closing" id="contact" data-moment="letters-assemble" data-moment-opts='{"spread":0.5,"to":0.65}' aria-labelledby="contact-title">
     <div class="wrap">
       <div class="closing__cta">
         <span class="eyeline">Open to graduate roles in purple team, detection engineering or a SOC</span>
@@ -210,6 +229,7 @@
           <span class="feedback" role="status"></span>
         </div>
       </div>
+      <canvas class="world" aria-hidden="true"></canvas>
       <div class="footer footer--dark">
         <div><a href="https://github.com/zamsonl" class="inline" target="_blank" rel="noopener">GitHub · zamsonl</a><a href="https://www.linkedin.com/in/zamson-lim-b16617374/" class="inline" target="_blank" rel="noopener">LinkedIn · zamson-lim</a><a class="btn btn--secondary" download="Zamson-Lim-Resume.pdf" href="assets/Zamson-Lim-Resume.pdf">Download résumé</a></div>
         <div><small>© 2026 Zamson Lim · Kuala Lumpur, Malaysia</small><a class="inline" href="#top">Back to top</a></div>
@@ -218,7 +238,7 @@
   </footer>
 
   <dialog id="story" aria-labelledby="story-title">
-    <div class="bar"><button type="button" class="inline" data-back hidden>Back</button><span class="eyeline"></span><button class="round" aria-label="Close details" data-close autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="bar"><button type="button" class="inline" data-back hidden>Back</button><img class="story-object" alt="" width="42" height="42" hidden><span class="eyeline"></span><button class="round" aria-label="Close details" data-close autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div class="content"></div>
   </dialog>
   <dialog id="viewer" aria-labelledby="image-label">
@@ -372,7 +392,7 @@
   </template>
 
   <template id="story-ransomware" data-category="Detection simulation · ransomware.exe">
-    <img class="case-specimen" src="assets/ransomware-detail.webp" alt="" width="500" height="512">
+    <img class="case-specimen" src="assets/ransomware-detail.webp" alt="" width="720" height="720">
     <h2 id="story-title">Ransomware</h2>
     <p>In this simulation, files change in quick succession across a folder. The first sign of trouble is an unfamiliar file extension.</p>
     <h3>What changed in the folder?</h3>
@@ -391,7 +411,7 @@
     <p>A synchronisation tool can also update a folder in seconds. I’d check which application made the changes and whether the new filenames match a planned update.</p>
   </template>
   <template id="story-infostealer" data-category="Detection simulation · infostealer.dll">
-    <img class="case-specimen" src="assets/infostealer-detail.webp" alt="" width="512" height="500">
+    <img class="case-specimen" src="assets/infostealer-detail.webp" alt="" width="720" height="720">
     <h2 id="story-title">Infostealer</h2>
     <p>An infostealer collects private information. The blue filaments trace separate signals back to one application in this simulation.</p>
     <h3>Which signals belong together?</h3>
@@ -410,7 +430,7 @@
     <p>I’d compare the application with the software approved for that device. A backup tool might explain the file activity. The network destination helps test that explanation.</p>
   </template>
   <template id="story-spyware" data-category="Malware families · spyware.dll">
-    <img class="case-specimen" src="assets/spyware-detail.webp" alt="" width="504" height="512">
+    <img class="case-specimen" src="assets/spyware-detail.webp" alt="" width="720" height="720">
     <h2 id="story-title">Spyware</h2>
     <p>I developed a spyware sample and detonated it in an isolated virtual machine. It could access the camera and microphone, log keystrokes, control the mouse and keyboard, and exfiltrate test data.</p>
     <p>What fascinated me most was that the sample could capture the VM’s speaker output as well as its microphone input.</p>
@@ -422,15 +442,15 @@
     <ul class="sample-key" aria-label="How to read the case studies"><li>Lab test</li><li>Observation</li><li>Detection</li></ul>
     <div class="sample-index">
       <button class="sample-entry" data-show="sample-0">
-        <img alt="" src="assets/ransomware-detail.webp" width="500" height="512">
+        <img alt="" src="assets/ransomware-detail.webp" width="720" height="720">
         <span><small>01 / File integrity</small><strong>Ransomware behaviour in Rust</strong><span>Read case study</span></span>
       </button>
       <button class="sample-entry" data-show="sample-1">
-        <img alt="" src="assets/rat-detail.webp" width="727" height="693">
+        <img alt="" src="assets/rat-detail.webp" width="720" height="720">
         <span><small>02 / Network activity</small><strong>A C2 client in C++</strong><span>Read case study</span></span>
       </button>
       <button class="sample-entry" data-show="sample-2">
-        <img alt="" src="assets/infostealer-detail.webp" width="512" height="500">
+        <img alt="" src="assets/infostealer-detail.webp" width="720" height="720">
         <span><small>03 / Endpoint activity</small><strong>Credential theft, macros and DLL injection</strong><span>Read case study</span></span>
       </button>
     </div>

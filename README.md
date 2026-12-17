@@ -2,7 +2,7 @@
 
 ## The sandbox
 
-Select any of the four miniatures to change the specimen and its lighting. These filenames are labels for illustrations. The portfolio contains no executable samples.
+The four specimens, glass chamber, project icons, server rack and portrait badge were modelled in Blender. Select a miniature to change the specimen and its lighting. Each view uses a 2400 × 2400 still and loads a 1600 × 1600 animation only for the selected specimen. These filenames are labels for illustrations. The portfolio contains no executable samples.
 
 | Specimen | Appearance | Direct link parameter |
 | --- | --- | --- |
@@ -11,7 +11,13 @@ Select any of the four miniatures to change the specimen and its lighting. These
 | infostealer.dll | Translucent bell and trailing filaments | `?family=infostealer` |
 | spyware.dll | A cluster of eyes surrounded by fangs and tendrils | `?family=spyware` |
 
-Select the case to open the specimen’s notes. The RAT, ransomware and infostealer notes also include simulated event replays. To turn the case, drag it or focus it and press the left and right keys. Home restores the original view. Select a miniature again to reset the angle and repeat its short animation.
+Select the chamber to open the corresponding case study. Drag horizontally or press the left and right arrow keys to scrub through a five-second Blender render. Home restores the opening view. With reduced motion or data saving enabled, the chamber starts as a still image.
+
+## Scrolling
+
+The scale around the chamber turns with the page. The project waveform changes colour with the selected project. The rack assembles from four transparent renders and the badge swings into view. The globe uses land outlines from the world-atlas data in the traffic map demo. Its routes are decorative.
+
+The page respects reduced motion. Serve the site over HTTP to enable the entrance and contact lettering modules.
 
 ## Credits
 
