@@ -41,6 +41,20 @@
     svg('circle',{cx,cy,r:i%7===0 ? 1.6 : .8,opacity:i%3===0 ? .67 : .26},dust);
   }
 
+  // Keep the pointer marker on the short arc as it passes through zero.
+  const needle=svg('g',{class:'needle'},face);
+  svg('path',{d:'M285 -80 A296 296 0 0 1 285 80','stroke-width':1.5},needle);
+  svg('path',{d:'M296 0h24 M308 -5v10','stroke-width':2,stroke:'#fff'},needle);
+  svg('circle',{cx:296,cy:0,r:4,fill:'#fff'},needle);
+  let bearing=-36;
+  hero.addEventListener('pointermove',event=>{
+    if(reduced.matches || event.pointerType!=='mouse' || event.buttons) return;
+    const box=dial.getBoundingClientRect();
+    const angle=Math.atan2(event.clientY-box.top-box.height/2,event.clientX-box.left-box.width/2)/rad;
+    bearing+=(angle-bearing%360+540)%360-180;
+    variable(needle,'--bearing',bearing,'deg');
+  },{passive:true});
+
   // Mirrored etched traces are a backdrop, separate from the moving rack layers.
   const board = svg('svg',{viewBox:'-600 -330 1200 660',class:'circuit','aria-hidden':true,
     fill:'none',stroke:'#59d6ff','stroke-width':1.25},rack);
@@ -213,6 +227,46 @@
 
 
   const nav=$('.nav'), profile=$('.profile');
+  const stage=$('.stage');
+  // Let a heading finish rising even if scrolling stops halfway through.
+  const titleObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries) {
+      if(entry.isIntersecting) entry.target.classList.add('arrived');
+      else if(entry.boundingClientRect.top>=innerHeight) entry.target.classList.remove('arrived');
+    }
+  });
+  document.querySelectorAll('main .section h2').forEach(title=>titleObserver.observe(title));
+  const mix=(a,b,t)=>a+(b-a)*t;
+
+  // Track the centre of each illustration in viewport coordinates. One engraved
+  // dial travels between them, independently of the document's scroll speed.
+  function orbit(tops, still, rackBox) {
+    const h=innerHeight, w=innerWidth;
+    const focus=stage.getBoundingClientRect();
+    const compact=w<=960;
+    const first=[focus.left+focus.width/2,focus.top+focus.height/2-tops[0],
+      stage.offsetWidth*(compact?1.16:1.41), compact ? .38 : .56];
+    const stops=[
+      first,
+      [w*.93,h*.17,Math.max(h,w*.8),.18],
+      [rackBox.left+rackBox.width*.5,h*.48,rackBox.width*1.38,.24],
+      [w*(compact ? .5 : .77),h*.46,Math.min(h,w)*.91,.23],
+      [w*.87,h*.38,Math.min(w*1.3,h*1.29),.2]
+    ];
+    const section=stops.findLastIndex((_,i)=>tops[i]<=1);
+    const index=Math.max(0,Math.min(section,stops.length-2));
+    const progress=smooth(-tops[index]/Math.max(1,tops[index+1]-tops[index]));
+    const arc=Math.sin(progress*Math.PI);
+    const [x,y,size,opacity]=stops[index].map((start,i)=>mix(start,stops[index+1][i],progress));
+    const drift=still?0:arc;
+    variable(dial,'--x',still?first[0]:x+drift*w*.09,'px');
+    variable(dial,'--y',still?focus.top+focus.height/2:y+drift*h*.11,'px');
+    variable(dial,'--diameter',(still?first[2]:size*(1+drift*.43))/1000);
+    variable(dial,'--strength',still?first[3]:opacity);
+    variable(dial,'--spin',still?0:(index+progress)*134,'deg');
+    variable(dial,'--cool',still?0:smooth(-tops[0]/h)*100,'%');
+  }
+
   const inView = element => {
     const rect=element.getBoundingClientRect();
     return rect.top<innerHeight && rect.bottom>0;
@@ -252,12 +306,13 @@
     const badgeMid=badge.offsetTop+badge.offsetHeight*.44+profileTop.top;
     const preview=$('.project:not([hidden])');
     const workVisible=preview && preview.getBoundingClientRect().top<height*.93 && tops[2]>height*.18;
+    orbit(tops,still,rackTop);
     work.classList.toggle('in-view',workVisible);
     variable(nav,'--progress',clamp(scrollY/Math.max(1,room)));
     const out=still ? 0 : clamp(-tops[0]/height);
-    variable(hero,'--spin',out*206,'deg');
-    variable(hero,'--lift',out*13,'%');
-    variable(hero,'--magnification',1+out*.095);
+    variable(hero,'--depart',smooth(out*2.6));
+    variable(hero,'--lift',smooth(out*1.6)*-10,'%');
+    variable(hero,'--magnification',1+smooth(out*1.65)*.16);
     wavePosition=still?1:clamp((height-tops[1])/height);
     worldPosition=still || bottom ? 1 : smooth((height-tops[4])/Math.min(height,Math.max(1,room-scrollY-tops[4])));
     if(still)phase=0;

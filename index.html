@@ -6,7 +6,7 @@
   <meta name="site-kind" content="software">
   <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#080d16">
+  <meta name="theme-color" content="#09090b">
   <title>Zamson Lim — malware research, development and analysis</title>
   <meta name="description" content="Zamson Lim — focused on malware research, development and analysis. Explore isolated lab work, detection rules and SOC experience.">
   <link rel="canonical" href="https://zamsonl.github.io/portfolio-website/">
@@ -18,12 +18,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/motion/motion.css">
-  <link rel="stylesheet" href="portfolio.css?v=3">
-  <link rel="stylesheet" href="assets/scenes.css">
+  <link rel="stylesheet" href="portfolio.css?v=4">
+  <link rel="stylesheet" href="assets/scenes.css?v=4">
   <script type="module" src="assets/motion/motion.js"></script>
   <script type="module" src="assets/moments/moments.js"></script>
-  <script src="assets/scenes.js" defer></script>
-  <script src="portfolio.js?v=3" defer></script>
+  <script src="assets/scenes.js?v=4" defer></script>
+  <script src="portfolio.js?v=4" defer></script>
   <script src="assets/sandbox.js?v=3" defer></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
       <a href="#top" class="home-link">Home</a>
       <nav class="nav__links" id="navigation" aria-label="Primary"><a href="#purple">Purple team</a><a href="#samples">Samples</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#ai-workflow">AI workflow</a><a href="#about">About</a></nav>
       <div class="nav__actions">
-        <a class="contact-link" href="#contact">Contact</a>
+        <a class="contact-link" href="#contact">Contact <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <button class="nav__toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
       </div>
     </div>
@@ -51,33 +51,36 @@
       <div class="wrap">
         <div class="hero-text">
           <div class="hero__text">
-            <h1 id="name">Zamson Lim</h1>
-            <p class="role">Malware research, <br>development &amp; analysis</p>
-            <p class="hero__lead">Purple team and detection engineering</p>
-            <div class="actions">
-              <a class="btn btn--primary" href="#purple">See the lab work</a>
-              <a class="resume-link" download="Zamson-Lim-Resume.pdf" href="assets/Zamson-Lim-Resume.pdf">Download résumé</a>
+            <h1 id="name"><span>Zamson</span> <span>Lim</span></h1>
+            <div class="intro">
+              <p class="role">Malware research, <br>development &amp; analysis</p>
+              <p class="hero__lead">Purple team and detection engineering</p>
+              <div class="actions">
+                <a class="btn btn--primary" href="#purple">See the lab work <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
+                <a class="resume-link" download="Zamson-Lim-Resume.pdf" href="assets/Zamson-Lim-Resume.pdf">Download résumé</a>
+              </div>
             </div>
           </div>
-          <figure class="sandbox" data-enter-media aria-label="Malware specimens">
-            <button class="stage" data-show="lab" aria-label="Inspect RAT.dll" aria-describedby="stage-hint">
-              <span class="dial" aria-hidden="true"></span>
-              <img src="assets/rat-case.webp?v=3" width="2400" height="2400" fetchpriority="high" alt="A spiked virus with a glowing red core floats inside a glass case labelled RAT.dll" draggable="false">
-              <video hidden muted playsinline preload="metadata" disablepictureinpicture aria-hidden="true"></video>
-            </button>
-            <figcaption>
-              <div class="families" role="group" aria-label="Choose a malware family" hidden>
-                <button data-family="rat" aria-pressed="true"><img src="assets/rat-mini.webp" alt="" width="34" height="34">RAT.dll</button>
-                <button data-family="ransomware" aria-pressed="false"><img src="assets/ransomware-mini.webp" alt="" width="34" height="34">ransomware.exe</button>
-                <button data-family="infostealer" aria-pressed="false"><img src="assets/infostealer-mini.webp" alt="" width="34" height="34">infostealer.dll</button>
-                <button data-family="spyware" aria-pressed="false"><img src="assets/spyware-mini.webp" alt="" width="34" height="34">spyware.dll</button>
-              </div>
-              <span class="visually-hidden" id="stage-hint">Open the selected specimen’s notes.</span>
-            </figcaption>
-          </figure>
         </div>
+        <figure class="sandbox" aria-label="Malware specimens">
+          <span class="dial" aria-hidden="true"></span>
+          <button class="stage" data-show="lab" aria-label="Inspect RAT.dll" aria-describedby="stage-hint">
+            <img src="assets/rat-case.webp?v=3" width="2400" height="2400" fetchpriority="high" alt="A spiked virus with a glowing red core floats inside a glass case labelled RAT.dll" draggable="false">
+            <video hidden muted playsinline preload="metadata" disablepictureinpicture aria-hidden="true"></video>
+          </button>
+          <figcaption>
+            <div class="families" role="group" aria-label="Choose a malware family" hidden>
+              <button data-family="rat" aria-pressed="true"><img src="assets/rat-mini.webp" alt="" width="34" height="34">RAT.dll</button>
+              <button data-family="ransomware" aria-pressed="false"><img src="assets/ransomware-mini.webp" alt="" width="34" height="34">ransomware.exe</button>
+              <button data-family="infostealer" aria-pressed="false"><img src="assets/infostealer-mini.webp" alt="" width="34" height="34">infostealer.dll</button>
+              <button data-family="spyware" aria-pressed="false"><img src="assets/spyware-mini.webp" alt="" width="34" height="34">spyware.dll</button>
+            </div>
+            <span class="visually-hidden" id="stage-hint">Open the selected specimen’s notes.</span>
+          </figcaption>
+        </figure>
         <div class="hero__foot">
           <div class="socials"><a href="https://github.com/zamsonl" aria-label="GitHub" target="_blank" rel="noopener"><svg class="brand gh" aria-hidden="true"><use href="#i-gh"/></svg></a><a href="https://www.linkedin.com/in/zamson-lim-b16617374/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg class="brand li" aria-hidden="true"><use href="#i-li"/></svg></a><a href="mailto:zamsonlim@gmail.com" aria-label="Email me"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></div>
+          <a class="scroll-link" href="#purple">Scroll <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
           <p class="location">Kuala Lumpur, Malaysia</p>
         </div>
       </div>
@@ -86,7 +89,7 @@
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <div class="work-heading" id="purple">
-          <h2 id="work-title">Explore the work</h2>
+          <h2 id="work-title"><span>Explore</span> <span>the work</span></h2>
           <canvas class="waveform" aria-hidden="true"></canvas>
         </div>
         <div class="work-intro"><p>The part of security I actually enjoy is purple team work. I build my own tooling — a C2 framework and malware samples — detonate it in an isolated lab, watch what the sensors pick up and what they miss, and turn the gap into a detection rule.</p><p>I spent my internship at Palmgold Management building and running their SOC, which gave me somewhere real to test all of this. I’m in my final year of a Computer Science (Cyber Security) degree at Asia Pacific University.</p></div>
@@ -175,7 +178,7 @@
 
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="wrap">
-        <h2 id="experience-title">Experience</h2>
+        <h2 id="experience-title"><span>Experience</span></h2>
         <div class="experience">
           <div class="position">
             <p class="eyeline">May to Aug 2026</p>
@@ -204,7 +207,7 @@
 
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap">
-        <h2 id="about-title">About me</h2>
+        <h2 id="about-title"><span>About</span> <span>me</span></h2>
         <div class="profile">
           <div class="bio">
             <p class="bio-lead">I love researching and developing malware, then detonating samples in an isolated virtual environment to see how they behave.</p>

@@ -61,7 +61,7 @@ const labWave = document.createElement('div');
 labWash.className = 'lab-wash';
 labWave.className = 'lab-wave';
 labWash.append(labWave);
-backdrop.append(labWash);
+backdrop.append(one('.dial'), labWash);
 
 // Nest the radar in the work layer so the normal scroll fade also clears it.
 one('.wash-work').append(one('#radar').content.cloneNode(true));

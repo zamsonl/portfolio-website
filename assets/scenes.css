@@ -4,30 +4,54 @@
   background:linear-gradient(90deg,transparent 0%, var(--accent) 89%,#f5feff);
   transform-origin:left; transform:scaleX(var(--progress,0)); pointer-events:none;
 }
-.hero { background:linear-gradient(175deg,#05080e 40%,#070b12 79%,#0c1729); }
-.hero::before {
-  background:radial-gradient(ellipse 58% 92% at 77% 40%,#111e32a8,transparent 77%);
-}
-.hero .stage { isolation: auto; }
 .dial {
-  pointer-events:none; position:absolute; inset:0; color:var(--glint);
-  mask-image:linear-gradient(black 77%, transparent 96%);
+  position:absolute; width:1000px; height:1000px; left:-500px; top:-500px; pointer-events:none;
+  color:color-mix(in srgb,var(--glint),#8acbf9 var(--cool,0%));
+  transform:translate(var(--x),var(--y)) scale(var(--diameter));
+  transition:color .32s;
+  mask-image:radial-gradient(closest-side,transparent 47%,black 70%,#000a 97%,transparent 115%);
+  opacity:var(--strength,0);
 }
 .dial svg { width:100%; height:100%; overflow:visible; }
-.dial g { transform-origin:50% 50%; }
+.blue-team .dial { visibility:hidden; }
+@media (prefers-reduced-motion:no-preference) {
+  .hero h1 > span:first-child { translate:calc(-24% * var(--depart,0)) 0; }
+  .hero h1 > span:last-child { translate:calc(62% * var(--depart,0)) 0; }
+  .hero h1 { clip-path:inset(0 0 calc(100% * var(--depart,0))); }
+  .section h2 { overflow:clip; padding-bottom:.07em; }
+  .section h2.arrived > span { display:inline-block; animation:unfold .67s var(--ease) backwards; }
+  .section h2.arrived > span + span { animation-delay:.085s; }
+  @keyframes unfold { from { transform:translateY(112%); } }
+}
+@media (prefers-reduced-motion:reduce) {
+  .dial { transition:none; }
+}
+.dial g { transform-origin:0 0; }
+.dial .needle { transform:rotate(var(--bearing,-36deg)); }
+@media (prefers-reduced-motion:no-preference) {
+  .dial .needle { transition:transform .46s cubic-bezier(.18,.73,.27,1); }
+}
+@media (pointer:coarse),(prefers-reduced-motion:reduce) {
+  .dial .needle { display:none; }
+}
 .dial .bezel { transform:rotate(var(--spin,0deg)); }
 .dial .caliper { transform:rotate(calc(var(--spin,0deg) * -.65)); }
 .dial .dust { transform:rotate(calc(var(--spin,0deg) * .26)); }
 .stage :is(video,img) { transform:translateY(var(--lift,0)) scale(var(--magnification,1)); }
-.hero .btn--primary:hover { background:var(--glint); }
-.hero .btn { border-radius:99px; background:var(--action); }
+@media (prefers-reduced-motion:no-preference) {
+  .stage { animation:chamber-arrive 1.15s var(--ease); }
+  @keyframes chamber-arrive { from { opacity:0; scale:.88; } }
+}
+@media (max-width:960px) {
+  .hero h1 > span { display:inline-block; }
+}
 #purple, #skills, #samples, #ai-workflow { scroll-margin-top:calc(var(--nav) + 16px); }
 #work, #experience, #about, #contact { position:relative; overflow:clip; min-height:100svh; }
 #work .wrap, #about .wrap, #experience .wrap { position:relative; }
 .work-heading { position:relative; }
 .waveform {
   pointer-events:none; position:absolute; right:0; top:50%;
-  transform:translateY(-50%); width:calc(50% - 12px); height:clamp(100px,10vw,151px);
+  transform:translateY(-50%); width:calc(44% - 12px); height:clamp(100px,10vw,151px);
   mask-image:linear-gradient(90deg,transparent,#000 14%,#000 87%,transparent);
 }
 .project-object {
@@ -84,7 +108,7 @@
 }
 #about .profile { position:relative; }
 .pass {
-  position:relative; width:min(100%,39svh,390px); justify-self:center; margin-top:-18%; pointer-events:auto;
+  position:relative; width:min(92%,39svh,390px); justify-self:center; margin-top:-18%; pointer-events:auto;
   transform-origin:50% 0%; transform:translateY(var(--drop,0)) rotate(var(--swing,0deg));
   filter:drop-shadow(13px 28px 24px #00091a80);
   mask-image:linear-gradient(transparent,#000 7%);
@@ -140,7 +164,7 @@
   .pass { width:min(64vw,285px); }
   #about .bio { z-index:1; }
   #experience .experience { gap:56px; }
-  .waveform { width:42%; height:80px; }
+  .waveform { width:35%; height:80px; }
   #contact .closing__cta > p { max-width:100%; }
   .world {
     position:relative; inset:auto; margin:clamp(-100px,-11vw,-30px) auto;
@@ -152,7 +176,7 @@
   #contact .closing__cta,.footer { position:relative; z-index:1; }
 }
 @media (max-width:600px) {
-  .waveform { width:84%; top:-21px; height:54px; }
+  .waveform { width:84%; top:-24px; height:46px; }
   #work { padding-top:calc(var(--nav) + 48px); }
   #work .project-list button { justify-content:flex-start; gap:7px; padding:8px 7px; }
   #work .project-list button:last-child { justify-content:center; }
