@@ -6,6 +6,7 @@ export function circuit(board) {
   const layer = document.createElement('canvas'),
     ink = layer.getContext('2d')
   let radius,
+    ratio,
     id = 0,
     time = 0,
     last = 0,
@@ -61,7 +62,6 @@ export function circuit(board) {
   function coordinates(c) {
     c.setTransform(1, 0, 0, 1, 0, 0)
     c.clearRect(0, 0, 2 * radius, 2 * radius)
-    const ratio = (radius * (board.querySelector('.chip').offsetWidth / board.offsetWidth)) / 8.85
     c.setTransform(ratio, 0, 0, ratio, radius, radius * 0.945)
     c.lineCap = 'round'
     c.lineJoin = 'round'
@@ -115,6 +115,7 @@ export function circuit(board) {
   function resize() {
     radius = Math.min(1296, Math.round(board.clientWidth * Math.min(2, devicePixelRatio)))
     if (!radius) return
+    ratio = (radius * (board.querySelector('.chip').offsetWidth / board.offsetWidth)) / 8.85
     canvas.width = canvas.height = layer.width = layer.height = 2 * radius
     background()
     draw()
@@ -122,7 +123,7 @@ export function circuit(board) {
   function tick(t) {
     id = 0
     if (!visible || paused || document.hidden || document.querySelector('dialog[open]')) return
-    if (t - last > 30) {
+    if (t - last > 32) {
       time += Math.min(0.06, (t - last) * 0.001)
       draw()
       last = t

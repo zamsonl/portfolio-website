@@ -4,7 +4,7 @@
 
 ## Lab and case studies
 
-Select Red team, Purple team or Blue team to explore offensive security, malware research and detection engineering. Each view links to the relevant case study. The three processor illustrations are transparent Blender renders. The circuit traces are drawn in the browser.
+Select Red team, Purple team or Blue team to explore offensive security, malware research and detection engineering. Each view links to the relevant case study. Drag the processor to turn it. Its four layers separate on scroll and the front indicators light up as each connection arrives.
 
 Scroll through the lab replay to see six check-ins lead to a Wazuh alert. It illustrates a one-minute lab observation. No executable samples or live monitoring are involved. Reduced motion and the footer motion control disable the pinned replay. The same timeline is available in the Malware lab case study.
 
@@ -16,7 +16,9 @@ Serve the repository root over HTTP. The static site uses HTML, CSS and JavaScri
 
 ## Credits
 
-The portfolio uses Inter Tight and IBM Plex Mono with licences in `edition/`. [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) handles scroll animation.
+The processor, extension cutaway, Wazuh illustration and GPU were modelled in Blender. The live processor uses [Three.js](https://github.com/mrdoob/three.js) r188 for the camera and box geometry. A WebGL 2 shader renders the parts in one instanced draw. The geometry in `edition/processor.bin` has one 16-byte record per part. Seven little-endian signed 16-bit values store the centre, dimensions and bevel radius in units of 1/4096. The last two bytes select the material and layer.
+
+[GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) controls the replay. [Lenis](https://github.com/darkroomengineering/lenis) 1.3.32 runs on the GSAP clock for wheel scrolling on fine-pointer devices. Touch scrolling and dialog scrolling are native. With reduced motion, data saving or no WebGL 2, the site uses still renders. The site includes the licences for Three.js, Lenis, Inter Tight and IBM Plex Mono in `edition/`.
 
 ### Additional assets
 

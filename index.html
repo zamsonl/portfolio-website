@@ -15,10 +15,7 @@
       property="og:description"
       content="From testing malware in an isolated lab to building detection rules in Wazuh."
     />
-    <meta
-      property="og:image"
-      content="https://zamsonl.github.io/portfolio-website/edition/lab-cover.jpg"
-    />
+    <meta property="og:image" content="https://zamsonl.github.io/portfolio-website/edition/lab-cover.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="edition/terminal.svg" />
     <link rel="preload" as="font" type="font/woff2" href="edition/grotesk.woff2" crossorigin />
@@ -91,17 +88,17 @@
           <div class="scene wrap">
             <div class="headline">
               <div class="kicker"><i></i>Cybersecurity researcher</div>
-              <h1>Zamson Lim<span>.</span></h1>
+              <h1>Zamson Lim</h1>
               <div class="role" aria-live="polite">
-                <h2>Purple team<span> / </span>Malware research</h2>
+                <h2>Purple team<span> · </span>Malware research</h2>
                 <p>
-                  I develop malware in an isolated lab, study its behaviour and write detection rules for
-                  what the sensors miss.
+                  I develop malware in an isolated lab, then write detection rules for the activity Wazuh
+                  missed.
                 </p>
               </div>
               <div class="actions">
                 <a href="#work" class="btn primary"
-                  >Explore work <svg><use href="#down" /></svg
+                  >View work <svg><use href="#down" /></svg
                 ></a>
                 <button data-case="lab" class="btn secondary">
                   Malware lab <svg><use href="#arr" /></svg>
@@ -112,30 +109,8 @@
               <div class="board" aria-hidden="true">
                 <canvas></canvas>
                 <div class="chip">
-                  <img
-                    class="purple"
-                    src="edition/purple.webp"
-                    width="1800"
-                    height="1800"
-                    alt=""
-                    fetchpriority="high"
-                  />
-                  <img
-                    class="red"
-                    src="edition/red.webp"
-                    width="1800"
-                    height="1800"
-                    alt=""
-                    fetchpriority="low"
-                  />
-                  <img
-                    class="blue"
-                    src="edition/blue.webp"
-                    width="1800"
-                    height="1800"
-                    alt=""
-                    fetchpriority="low"
-                  />
+                  <img src="edition/purple.webp" width="1200" height="1200" alt="" fetchpriority="high" />
+                  <canvas class="model"></canvas>
                 </div>
               </div>
               <div class="teams" role="group" aria-label="Choose a security focus">
@@ -152,10 +127,10 @@
             </div>
             <div class="replay">
               <div class="kicker"><i></i>Detection engineering</div>
-              <h2>Six check-ins.<br />One alert<span>.</span></h2>
+              <h2>A minute of<br />network traffic</h2>
               <p>
-                In my lab, a single outbound connection looked routine. Six from the same source in one
-                minute triggered a Wazuh alert.
+                My lab sample checked in every ten seconds. Wazuh logged the first five connections and raised
+                an alert on the sixth.
               </p>
               <div class="timeline" aria-label="Lab replay, six check-ins at ten-second intervals">
                 <div class="micro"><span>Lab replay</span><output>Wazuh alert</output></div>
@@ -189,7 +164,7 @@
                 ></a>
               </div>
               <a class="advance micro" href="#signal"
-                ><svg><use href="#down" /></svg>Scroll to inspect</a
+                ><svg><use href="#down" /></svg>Scroll through the lab</a
               >
               <div class="location micro">
                 <svg><use href="#pin" /></svg>Kuala Lumpur, MY <time></time>
@@ -201,40 +176,36 @@
       </section>
       <section class="projects wrap" id="work">
         <div class="section-head">
-          <div class="kicker">01 <b>/</b> Case studies</div>
-          <h2>Selected work<span>.</span></h2>
+          <h2>Security projects</h2>
         </div>
         <div class="grid">
           <button class="project" id="purple" data-case="lab">
             <span class="art console"
               ><img loading="lazy" src="assets/c2-console-full.png" alt="C2 operator console in my lab"
             /></span>
-            <span class="meta">Purple team <b>/</b> C++ &amp; Python</span>
+            <span class="meta">Purple team</span>
             <strong
               >Malware lab <svg><use href="#arr" /></svg
             ></strong>
             <span class="blurb"
-              >I compared my C2 console with Wazuh logs and tested file integrity alerts against a Rust
-              simulation.</span
+              >My first ransomware rule flagged routine overnight scans. I narrowed it to one folder of decoy
+              files.</span
             >
           </button>
           <button class="project" id="research" data-case="aiqou">
-            <span class="art package" aria-hidden="true">
-              <span class="tree"
-                ><span class="file"
-                  ><svg><use href="#resume" /></svg>aiqou-1.0.25.vsix</span
-                >
-                <span class="row">Roo Code</span
-                ><span class="row extra">Partner software <b>+</b></span></span
-              >
-            </span>
-            <span class="meta">Malware research <b>/</b> Static analysis</span>
+            <span class="art package"
+              ><img
+                loading="lazy"
+                src="edition/module.webp"
+                alt="Cutaway of aiqou.vsix with the extra module highlighted in orange"
+            /></span>
+            <span class="meta">Static analysis</span>
             <strong
               >Inside the aiqou extension <svg><use href="#arr" /></svg
             ></strong>
             <span class="blurb"
-              >I compared a VS Code extension with the original Roo Code project and found an extra module
-              that could download and run software.</span
+              >The download promised free AI models. Inside, I found a copy of Roo Code with an extra module
+              labelled “partner software”.</span
             >
           </button>
           <button class="project" id="incident" data-case="installer">
@@ -245,7 +216,7 @@
                 <span class="plot clock"><span>14:31:37</span>14:34:10</span>
               </span></span
             >
-            <span class="meta">Blue team <b>/</b> Incident analysis</span>
+            <span class="meta">Incident analysis</span>
             <strong
               >The fake Claude Code installer <svg><use href="#arr" /></svg
             ></strong>
@@ -261,13 +232,13 @@
                 src="assets/packet-highway.jpg"
                 alt="Packet Highway network traffic visualisation"
             /></span>
-            <span class="meta">Security operations <b>/</b> Interactive demos</span>
+            <span class="meta">Interactive demos</span>
             <strong
               >SOC dashboards <svg><use href="#arr" /></svg
             ></strong>
             <span class="blurb"
-              >Three interactive dashboards for following network traffic, tracing packets and
-              investigating alerts using simulated data.</span
+              >Follow a packet across the network, check the traffic map or open the alert console. All three
+              demos use simulated traffic.</span
             >
           </button>
         </div>
@@ -280,7 +251,7 @@
               <span class="art web"
                 ><img loading="lazy" src="assets/ezforge-january-2027.png" alt="Ezforge dashboard"
               /></span>
-              <span class="meta">Client work <b>/</b> Web development</span
+              <span class="meta">Web development</span
               ><strong
                 >Ezforge <svg><use href="#arr" /></svg
               ></strong>
@@ -290,18 +261,18 @@
               >
             </button>
             <button class="project" id="workflow" data-case="models">
-              <span class="art ollama"
-                ><span
-                  ><svg><use href="#term" /></svg> Ollama <svg><use href="#right" /></svg> Qwen</span
-                ></span
-              >
-              <span class="meta">AI workflow <b>/</b> Model hosting</span
+              <span class="art compute"
+                ><img
+                  loading="lazy"
+                  src="edition/compute.webp"
+                  alt="Illustration of a GPU used for model inference"
+              /></span>
+              <span class="meta">Model hosting</span
               ><strong
                 >Local AI <svg><use href="#arr" /></svg
               ></strong>
               <span class="blurb"
-                >I run models using Kaggle and Colab notebooks and access them from a browser or
-                terminal.</span
+                >I used a notebook GPU to run Qwen from my laptop without a local graphics card.</span
               >
             </button>
           </div>
@@ -309,19 +280,24 @@
       </section>
       <section class="exp" id="experience">
         <div class="wrap">
-          <div class="kicker">02 <b>/</b> Experience</div>
-          <h2>Building a SOC<br />at Palmgold<span>.</span></h2>
+          <div class="office">
+            <div>
+              <div class="kicker">Experience</div>
+              <h2>Building a SOC<br />at Palmgold</h2>
+            </div>
+            <img class="rack" src="edition/stack.webp" loading="lazy" width="1320" height="792" alt="" />
+          </div>
           <div class="job">
             <div>
               <h3>Network &amp; Security Administrator Intern</h3>
               <p class="meta">May – August 2026 <b>/</b> Petaling Jaya</p>
               <p>
-                I proposed a security operations centre to the head of IT at Palmgold Management. I set up
-                Wazuh and OpenSearch on a spare desktop, then ran the SOC for the rest of my internship.
+                Palmgold had a spare desktop and no central security monitoring. I proposed a security
+                operations centre to the head of IT, built it on that machine and ran it for four months.
               </p>
               <p>
-                I brought FortiGate, wireless access point and Active Directory logs into Wazuh alongside
-                Zeek traffic from the core and access switches.
+                When a firewall alert came in after hours, I checked the DHCP lease history to see which
+                device held that IP address at the time. That ruled out a false lead.
               </p>
               <button class="btn primary" data-case="palmgold">
                 Read the case study <svg><use href="#arr" /></svg>
@@ -329,11 +305,16 @@
             </div>
             <div class="evidence">
               <button class="zoom">
-                <img loading="lazy" src="assets/soc-dashboard.png" alt="Palmgold traffic overview" />
+                <img
+                  loading="lazy"
+                  src="assets/soc-dashboard-thumb.jpg"
+                  data-full="assets/soc-dashboard.png"
+                  alt="Palmgold traffic overview"
+                />
               </button>
               <div class="stats">
                 <div><strong>80+</strong>Windows endpoints</div>
-                <div><strong>13+</strong>Wazuh level for chat alerts</div>
+                <div><strong>13+</strong>Wazuh alert threshold for chat</div>
               </div>
             </div>
           </div>
@@ -341,8 +322,8 @@
       </section>
       <section class="profile wrap" id="about">
         <div class="section-head">
-          <div class="kicker">03 <b>/</b> About</div>
-          <h2>About me<span>.</span></h2>
+          <div class="kicker">Kuala Lumpur, Malaysia</div>
+          <h2>About me</h2>
         </div>
         <div class="bio">
           <div>
@@ -351,12 +332,11 @@
               University in Kuala Lumpur.
             </p>
             <p>
-              I love developing malware, researching how it behaves and detonating samples in my isolated
-              lab.
+              My favourite part of malware research is detonating a sample in a virtual machine, then piecing
+              together what happened from the logs.
             </p>
             <p>
-              I’m looking for a graduate role in purple teaming, detection engineering or security
-              operations.
+              I’m looking for a graduate role in purple teaming, detection engineering or security operations.
             </p>
           </div>
           <div class="details">
@@ -376,7 +356,7 @@
     <footer id="contact">
       <div class="wrap">
         <div class="kicker"><i></i> Open to graduate roles</div>
-        <h2>Get in touch<span>.</span></h2>
+        <h2>Contact</h2>
         <a class="email" href="mailto:zamsonlim@gmail.com"
           >zamsonlim@gmail.com <svg><use href="#arr" /></svg
         ></a>
@@ -395,21 +375,22 @@
         </div>
       </div>
     </footer>
-    <dialog id="case" aria-labelledby="case-name">
+    <dialog data-lenis-prevent id="case" aria-labelledby="case-name">
       <div class="bar">
-        <span class="micro"></span><button aria-label="Close case" class="close" autofocus></button>
+        <button class="return" hidden>
+          <svg><use href="#arr" /></svg> Skills</button
+        ><span class="micro"></span><button aria-label="Close case" class="close" autofocus></button>
       </div>
       <article></article>
     </dialog>
-    <dialog id="view" aria-label="Enlarged image">
+    <dialog data-lenis-prevent id="view" aria-label="Enlarged image">
       <button class="close" aria-label="Close image" autofocus></button><img alt="" />
     </dialog>
-    <template id="case-lab" data-section="01 / Purple team">
+    <template id="case-lab" data-section="Purple team">
       <h2>Malware lab</h2>
       <p>
-        I wrote my command-and-control framework in C++ and the server listener in Python. Building both
-        gave me a way to compare what I saw in the operator console with what the endpoint and network
-        logs recorded.
+        I wrote a command-and-control framework in C++ and its server listener in Python. My console gave me a
+        record of every check-in, so I could see which ones showed up in Wazuh.
       </p>
       <figure>
         <button class="zoom">
@@ -419,8 +400,8 @@
       </figure>
       <h3>Six events, one alert</h3>
       <p>
-        I ran the framework in an isolated lab and compared its check-ins with the traffic in Wazuh. A
-        single connection was routine. Six in one minute from the same source triggered an alert.
+        In the lab, I set Wazuh to flag six connections from the same source in a minute. One connection on
+        its own was too common to be useful.
       </p>
       <div class="chart signals" aria-label="Six check-ins at ten second intervals">
         <div class="micro">Network timeline</div>
@@ -436,27 +417,24 @@
       </div>
       <h3>Ransomware simulation in Rust</h3>
       <p>
-        I tested a ransomware simulation against a folder of decoy files. The first detection rule also
-        picked up routine overnight scans. I narrowed the file integrity rule to the decoy folder so
-        routine scans stopped setting it off.
+        My Rust simulation only changed decoy files in one folder. Wazuh also flagged overnight scans on other
+        machines, including a domain controller. I narrowed the rule to the decoy folder and the false alarms
+        stopped.
       </p>
       <h3>Spyware in a virtual machine</h3>
       <p>
         I developed a spyware sample and detonated it in an isolated virtual machine. It could access the
         camera and microphone, log keystrokes, control the mouse and keyboard, and exfiltrate test data.
       </p>
-      <p>
-        What fascinated me most was that the sample could capture the VM’s speaker output as well as its
-        microphone input.
-      </p>
+      <p>I was surprised it could record the VM’s speaker output as well as its microphone input.</p>
       <h3>Phishing awareness</h3>
       <p>
-        During my internship, I built a lookalike login page for a phishing awareness exercise. It could
-        log keystrokes, so even typing a password without pressing Log in could expose it.
+        During my internship, I built a lookalike login page for a phishing awareness exercise. It could log
+        keystrokes, so even typing a password without pressing Log in could expose it.
       </p>
       <p>
-        I wanted people to compare the web address with the real one before typing anything. A single
-        swapped character can lead to a different site. That’s the idea behind typosquatting.
+        I wanted people to compare the web address with the real one before typing anything. A single swapped
+        character can lead to a different site. That’s the idea behind typosquatting.
       </p>
       <figure>
         <button class="zoom">
@@ -469,7 +447,7 @@
         <figcaption>Phishing awareness exercise at Palmgold</figcaption>
       </figure>
     </template>
-    <template id="case-aiqou" data-section="02 / Static analysis">
+    <template id="case-aiqou" data-section="Static analysis">
       <h2>Inside the aiqou extension</h2>
       <p>
         A video promised free access to premium AI models in VS Code. The offer came with a file called
@@ -481,9 +459,9 @@
       </div>
       <h3>What changed in this copy?</h3>
       <p>
-        Most of the code belonged to Roo Code, an open-source coding assistant. I decoded the string table
-        and compared the extension with the original project. One addition stood out. A module labelled
-        “partner software” could download and run another program in the background.
+        Most of the code belonged to Roo Code, an open-source coding assistant. I decoded the string table and
+        compared the extension with the original project. One addition stood out. A module labelled “partner
+        software” could download and run another program in the background.
       </p>
       <h3>What I could confirm</h3>
       <p>
@@ -491,14 +469,14 @@
         behaviour in the code without installing the extension or contacting its server.
       </p>
       <p>
-        The next program would depend on the server’s response. The package alone couldn’t tell me what
-        anyone received or how many people installed it.
+        The next program would depend on the server’s response. The package alone couldn’t tell me what anyone
+        received or how many people installed it.
       </p>
       <a class="arrow" href="https://lnkd.in/p/gubMPtng" target="_blank" rel="noopener"
         >Read the audit on LinkedIn <svg><use href="#arr" /></svg
       ></a>
     </template>
-    <template id="case-installer" data-section="03 / Incident analysis">
+    <template id="case-installer" data-section="Incident analysis">
       <h2>The fake Claude Code installer</h2>
       <p>
         A friend followed a search result to a convincing copy of the Claude Code installation page. The
@@ -514,67 +492,59 @@
         <div class="micro">14:31:37 <span>14:34:10</span></div>
       </div>
       <p>
-        The infostealer started at 14:31:37. The genuine installer ran from 14:32:28 to 14:32:39. By the
-        time the app was ready, the infostealer still had 91 seconds left to run.
+        The infostealer started at 14:31:37. The genuine installer ran from 14:32:28 to 14:32:39. By the time
+        the app was ready, the infostealer still had 91 seconds left to run.
       </p>
       <h3>What left the laptop?</h3>
       <p>
-        PowerShell sent about 9.6 MB during that Wi-Fi session. It had sent nothing on the previous 20
-        days. That made data exposure likely, though the records couldn’t tell me exactly what went out.
+        PowerShell sent about 9.6 MB during that Wi-Fi session. It had sent nothing on the previous 20 days.
+        That made data exposure likely, though the records couldn’t tell me exactly what went out.
       </p>
       <p>I also found a backdoor and a fake browser extension on the laptop.</p>
       <a class="arrow" href="https://lnkd.in/p/gK6Cm9Tc" target="_blank" rel="noopener"
         >Read the investigation on LinkedIn <svg><use href="#arr" /></svg
       ></a>
     </template>
-    <template id="case-ezforge" data-section="05 / Client work">
+    <template id="case-ezforge" data-section="Client work">
       <h2>Ezforge</h2>
       <p>
-        Ezforge run retail booths at shopping centres. The owner was tracking sales, staff rosters and pay
-        by hand across several booths at once, so I built her a web application that runs the whole
-        operation in one place. It has been live since September 2026 and she uses it to run the business.
+        The owner of Ezforge used to track sales, shifts and pay by hand across several retail booths. She’s
+        used the web app I built for those tasks since September 2026.
       </p>
       <figure>
         <button class="zoom">
-          <img
-            src="assets/ezforge-january-2027.png"
-            alt="Ezforge booth operations dashboard, January 2027"
-          />
+          <img src="assets/ezforge-january-2027.png" alt="Ezforge booth operations dashboard, January 2027" />
         </button>
         <figcaption>Sales and payroll dashboard with sensitive figures hidden</figcaption>
       </figure>
       <h3>Booth operations</h3>
       <p>
         It runs on Cloudflare Workers with a D1 database and R2 for files. I wrote the front end as plain
-        JavaScript compiled into a single page, with the pay engine, permissions and activity log enforced
-        on the server. It covers the roster calendar, daily sales per booth, a payroll engine that follows
-        the company’s own pay rules, rental agreements and invoices, importers for her real spreadsheets,
-        and PDF payslips. It is backed by a test suite so I can change her pay rules without breaking last
-        month’s payroll.
+        JavaScript compiled into a single page, with the pay engine, permissions and activity log enforced on
+        the server. I imported her spreadsheets, built the shift calendar and added PDF payslips. When a pay
+        rule changes, the tests check that previous payroll calculations still hold.
       </p>
       <p>The system holds the client’s staff and payroll data, so I’ve kept the application private.</p>
     </template>
-    <template id="case-models" data-section="06 / AI workflow">
+    <template id="case-models" data-section="AI workflow">
       <h2>Local AI</h2>
       <p>
-        I also use Kaggle and Google Colab to run models such as Qwen for experiments. My no-gpu-local-ai
-        project turns a GPU notebook into an Ollama inference server that I can use from a browser or
-        terminal.
+        I run Qwen on a GPU in a Kaggle or Colab notebook. My laptop connects to Ollama in the notebook
+        through a browser or terminal.
       </p>
       <div class="chart path">
         <span>Qwen</span><svg><use href="#arr" /></svg><span>Ollama</span><svg><use href="#arr" /></svg
         ><span>Chat client</span>
       </div>
       <p>
-        The notebooks handle setup and model loading, with an authenticated gateway and a Cloudflare
-        tunnel for access. I built browser and terminal chat clients around it, with streamed replies,
-        reasoning controls and saved conversations. It gives me a practical way to experiment with open
-        models without needing a powerful GPU on my own machine.
+        The notebooks handle setup and model loading, with an authenticated gateway and a Cloudflare tunnel
+        for access. I built browser and terminal chat clients around it, with streamed replies, reasoning
+        controls and saved conversations.
       </p>
       <h3>How I work with AI</h3>
       <p>
-        At Palmgold I used Claude Code to review Wazuh events from a lab exercise. I compared the results
-        with the logs before writing the detection rules.
+        At Palmgold I used Claude Code to review Wazuh events from a lab exercise. I compared the results with
+        the logs before writing the detection rules.
       </p>
       <p>
         I use Claude Code and Kiro to explore implementation choices and investigate bugs. I check changes
@@ -584,11 +554,11 @@
         >no-gpu-local-ai on GitHub <svg><use href="#arr" /></svg
       ></a>
     </template>
-    <template id="case-dashboards" data-section="04 / Data visualisation">
+    <template id="case-dashboards" data-section="Data visualisation">
       <h2>SOC dashboards</h2>
       <p>
-        I built three interactive views of network activity to help analysts follow traffic, inspect
-        alerts and trace individual packets. Each demo runs on simulated data.
+        I built three interactive views of network activity to help analysts follow traffic, inspect alerts
+        and trace individual packets. Each demo runs on simulated data.
       </p>
       <h3>Packet Highway</h3>
       <a class="demo" href="demos/soc-packet-highway.html" target="_blank" rel="noopener"
@@ -631,8 +601,8 @@
       <h2>Building the SOC at Palmgold</h2>
       <p>
         As a Network &amp; Security Administrator intern from May to August 2026, I proposed a security
-        operations centre to the head of IT. I started on a spare desktop and ran the system through the
-        end of my internship.
+        operations centre to the head of IT. I started on a spare desktop and ran the system through the end
+        of my internship.
       </p>
       <div class="chart numbers">
         <div><strong>80+</strong><span class="micro">Windows PCs</span></div>
@@ -641,17 +611,16 @@
       <h3>One place to investigate alerts</h3>
       <p>
         I set up Wazuh and OpenSearch on a Proxmox host in the office. I brought FortiGate firewall logs,
-        wireless access point logs and Active Directory events into Wazuh so I could compare them with
-        network and endpoint activity.
+        wireless access point logs and Active Directory events into Wazuh so I could compare them with network
+        and endpoint activity.
       </p>
       <p>
-        I mirrored traffic from the core and access switches to Zeek using SPAN ports. Zeek’s connection
-        and DNS logs helped me trace activity back to individual devices.
+        I mirrored traffic from the core and access switches to Zeek using SPAN ports. Zeek’s connection and
+        DNS logs helped me trace activity back to individual devices.
       </p>
       <p>
-        I used Group Policy to deploy Wazuh agents to more than 80 domain-joined Windows PCs. The
-        installer logged the result on each machine and could run again without duplicating the
-        installation.
+        I used Group Policy to deploy Wazuh agents to more than 80 domain-joined Windows PCs. The installer
+        logged the result on each machine and could run again without duplicating the installation.
       </p>
       <figure>
         <button class="zoom">
@@ -662,16 +631,16 @@
       <h3>Why some Zeek alerts were missing</h3>
       <p>
         Zeek alerts were on disk, but a field mapping error kept them out of OpenSearch. The bulk request
-        looked successful until I checked the individual records. I added an ingest pipeline to correct
-        the field before indexing.
+        looked successful until I checked the individual records. I added an ingest pipeline to correct the
+        field before indexing.
       </p>
       <p>
         I also wrote Wazuh decoders for the different Zeek log types and detection rules for unusual DNS
         activity and inbound scans.
       </p>
       <p>
-        When archived logs filled the disk, the indexes switched to read-only mode. I restored indexing
-        and set retention policies to limit how much data accumulated.
+        When archived logs filled the disk, the indexes switched to read-only mode. I restored indexing and
+        set retention policies to limit how much data accumulated.
       </p>
       <figure>
         <button class="zoom">
@@ -682,8 +651,8 @@
       <h3>High-severity alerts in chat</h3>
       <p>
         I wrote a Python bot that sent Wazuh alerts at level 13 or higher to a chat channel. It filtered
-        duplicates and checked the delivery response. Each alert included the rule, agent and time, plus
-        the source for network events.
+        duplicates and checked the delivery response. Each alert included the rule, agent and time, plus the
+        source for network events.
       </p>
       <figure>
         <button class="zoom">
@@ -693,72 +662,84 @@
       </figure>
       <h3>Tracing an after-hours alert</h3>
       <p>
-        I checked the DHCP lease history to see which device held the IP address when the firewall raised
-        the alert. That ruled out a false lead and gave me a timeline for the incident report.
+        I checked the DHCP lease history to see which device held the IP address when the firewall raised the
+        alert. That ruled out a false lead and gave me a timeline for the incident report.
       </p>
       <p>
-        During an authorised assessment, I checked the scanner results against the office network. I
-        marked one finding unconfirmed when I couldn’t reproduce it.
+        During an authorised assessment, I checked the scanner results against the office network. I marked
+        one finding unconfirmed when I couldn’t reproduce it.
       </p>
     </template>
     <template id="case-skills" data-section="About / Skills">
       <h2>Technical skills</h2>
       <div class="skill">
-        <h3><span class="micro">01 /</span>Security monitoring</h3>
-        <p>
-          At Palmgold I used Wazuh to connect firewall and wireless activity with Windows logins and
-          network traffic. I could follow an alert from a shared IP address to a specific device.
-        </p>
+        <img src="edition/stack.webp" alt="" />
+        <div>
+          <h3>Security operations</h3>
+          <p>
+            I wrote Zeek decoders for Wazuh and fixed an OpenSearch field mapping that had been dropping
+            alerts.
+          </p>
+          <p class="tools">
+            FortiGate, Aruba, Active Directory, Group Policy, Proxmox, Windows Server and Linux
+          </p>
+          <button class="arrow" data-read="palmgold">
+            Palmgold SOC <svg><use href="#arr" /></svg>
+          </button>
+        </div>
       </div>
       <div class="skill">
-        <h3><span class="micro">02 /</span>Malware analysis</h3>
-        <p>
-          Windows records showed an infostealer running while the real Claude Code installer finished. For
-          the aiqou audit, I compared the extension with Roo Code without installing it.
-        </p>
+        <img src="edition/purple.webp" alt="" />
+        <div>
+          <h3>Detection testing</h3>
+          <p>
+            I compared a C++ client’s check-ins with the events in Wazuh. I used Rust to test file integrity
+            alerts against decoy files.
+          </p>
+          <p class="tools">C++, Python, Rust and Windows VMs</p>
+          <button class="arrow" data-read="lab">
+            Malware lab <svg><use href="#arr" /></svg>
+          </button>
+        </div>
       </div>
       <div class="skill">
-        <h3><span class="micro">03 /</span>Testing detection rules</h3>
-        <p>
-          I run samples in isolated virtual machines and check the results against Wazuh. A Rust
-          simulation helped me narrow a file integrity rule that kept firing during overnight scans.
-        </p>
+        <img src="edition/module.webp" alt="" />
+        <div>
+          <h3>Malware analysis</h3>
+          <p>
+            I compared a repackaged VS Code extension with its original source. In a separate investigation, I
+            reconstructed an infostealer’s runtime from Windows records.
+          </p>
+          <button class="arrow" data-read="aiqou">
+            Extension audit <svg><use href="#arr" /></svg>
+          </button>
+          <button class="arrow" data-read="installer">
+            Installer investigation <svg><use href="#arr" /></svg>
+          </button>
+        </div>
       </div>
       <div class="skill">
-        <h3><span class="micro">04 /</span>Networks and systems</h3>
-        <p>
-          I set up Proxmox, connected Zeek to mirrored switch traffic and used Group Policy to deploy
-          Wazuh agents to more than 80 Windows PCs. I also worked with Aruba switches, Linux and Windows
-          Server.
-        </p>
+        <img src="assets/packet-highway.jpg" alt="" />
+        <div>
+          <h3>Web development</h3>
+          <p>
+            I built three dashboards in JavaScript with D3.js and Three.js. For Ezforge I wrote payroll tests
+            and handled permissions on Cloudflare Workers with D1 and R2.
+          </p>
+          <button class="arrow" data-read="dashboards">
+            Dashboard demos <svg><use href="#arr" /></svg>
+          </button>
+        </div>
       </div>
       <div class="skill">
-        <h3><span class="micro">05 /</span>Programming</h3>
-        <p>
-          I built my lab framework in C++ and its listener in Python. I used Rust for file monitoring
-          tests and JavaScript with D3.js and Three.js for three interactive SOC dashboards.
-        </p>
-      </div>
-      <div class="skill">
-        <h3><span class="micro">06 /</span>Retail operations software</h3>
-        <p>
-          I built Ezforge’s scheduling, sales and payroll application with JavaScript, Cloudflare Workers,
-          D1 and R2. I added tests for payroll rules and enforced permissions on the server.
-        </p>
-      </div>
-      <div class="skill">
-        <h3><span class="micro">07 /</span>Local AI experiments</h3>
-        <p>
-          I ran Qwen with Ollama on Kaggle and Google Colab notebooks. I built browser and terminal
-          clients to use the models without a local GPU.
-        </p>
-      </div>
-      <div class="skill">
-        <h3><span class="micro">08 /</span>Training and certificates</h3>
-        <p>
-          I completed the Cisco Ethical Hacker course and ELITE TecForte SOC Programme. My two Red Hat
-          certificates record 40 hours of attendance each.
-        </p>
+        <img src="edition/compute.webp" alt="" />
+        <div>
+          <h3>Model hosting</h3>
+          <p>I built browser and terminal clients for Qwen, served by Ollama on Kaggle and Google Colab.</p>
+          <button class="arrow" data-read="models">
+            Local AI <svg><use href="#arr" /></svg>
+          </button>
+        </div>
       </div>
     </template>
     <template id="case-training" data-section="About / Education">
