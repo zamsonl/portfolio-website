@@ -1,206 +1,354 @@
 <!doctype html>
-<html lang="en" data-radius="round">
+<html lang="en" data-radius="round" data-team="purple">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f5f0" />
-    <title>Zamson Lim — Malware research &amp; detection engineering</title>
+    <link rel="canonical" href="https://zamsonl.github.io/portfolio-website/" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#07080c" />
+    <title>Zamson Lim — Offensive security &amp; detection engineering</title>
     <meta
       name="description"
-      content="Zamson Lim, a cybersecurity researcher in Kuala Lumpur. Malware analysis, detection engineering, and the security operations centre I built at Palmgold."
+      content="Cybersecurity researcher in Kuala Lumpur. Explore Zamson Lim's malware lab, security investigations, detection rules and work building a SOC at Palmgold."
     />
-    <meta property="og:title" content="Zamson Lim — Cybersecurity portfolio" />
+    <meta property="og:title" content="Zamson Lim — Purple team &amp; malware research" />
     <meta
       property="og:description"
-      content="Malware research, development and analysis in Kuala Lumpur, Malaysia."
+      content="From testing malware in an isolated lab to building detection rules in Wazuh."
     />
-    <meta property="og:image" content="https://zamsonl.github.io/portfolio-website/edition/cover.jpg" />
+    <meta
+      property="og:image"
+      content="https://zamsonl.github.io/portfolio-website/edition/lab-cover.jpg"
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="edition/iris.svg" type="image/svg+xml" />
+    <link rel="icon" href="edition/terminal.svg" />
     <link rel="preload" as="font" type="font/woff2" href="edition/grotesk.woff2" crossorigin />
-    <link rel="preload" as="image" href="edition/cast.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="edition/layout.css" />
+    <link rel="preload" as="image" href="edition/purple.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="edition/lab.css" />
     <script defer src="edition/gsap.min.js"></script>
     <script defer src="edition/ScrollTrigger.min.js"></script>
-    <script type="module" src="edition/main.js"></script>
+    <script type="module" src="edition/lab.js"></script>
   </head>
   <body id="top">
-    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <symbol id="arr" viewBox="0 0 24 24">
-        <path d="M4 20 20 4M4 4h16v16" fill="none" stroke="currentColor" stroke-width="2" />
+    <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arr" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8" /></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8" /></symbol>
+      <symbol id="resume" viewBox="0 0 24 24">
+        <path d="M6 2h8l5 5v15H5V2zm8 0v6h5M9 13h6M9 17h4" />
       </symbol>
-      <symbol id="down" viewBox="0 0 24 24">
-        <path d="M12 1v21M2.5 12.5 12 22l9.5-9.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <symbol id="term" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m8-1h9" /></symbol>
+      <symbol id="blue" viewBox="0 0 24 24">
+        <path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6L12 2ZM8.5 12l2.3 2.5 5-5.5" />
       </symbol>
-      <symbol id="turn" viewBox="0 0 34 20">
+      <symbol id="mix" viewBox="0 0 24 24">
+        <path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5" />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10q0 4-8 12Q4 14 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.7" />
+      </symbol>
+      <symbol id="git" viewBox="0 0 24 24">
         <path
-          d="M12 16c-6-.8-10-3.1-10-6C2 6 9 3 17 3s15 3 15 7c0 3.8-6.5 6.8-14 6.8m4.7-5.2-5.1 5.2 5.9 3.1"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
+          fill="currentColor"
+          stroke="none"
+          d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.07c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.9.1-.71.38-1.19.7-1.46-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.12a10.58 10.58 0 0 1 5.51 0c2.1-1.42 3.02-1.12 3.02-1.12.61 1.51.23 2.63.12 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.04c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"
         />
       </symbol>
+      <symbol id="in" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M3.4 2h17.2A1.4 1.4 0 0 1 22 3.4v17.2a1.4 1.4 0 0 1-1.4 1.4H3.4A1.4 1.4 0 0 1 2 20.6V3.4A1.4 1.4 0 0 1 3.4 2ZM5 9.5V19h3V9.5ZM6.5 5a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 6.5 5ZM10 19h3v-5.1c0-2.4 3.3-2.6 3.3 0V19h3.1v-5.9c0-4.4-4.7-4.4-6.5-2.3V9.5H10Z"
+          fill-rule="evenodd"
+        />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
     </svg>
-    <a class="skip" href="#work">Skip to work</a>
-    <header>
-      <a class="home" href="#top" aria-label="Zamson Lim home"
-        ><img src="edition/iris.svg" width="47" height="47" alt=""
+    <a class="skip" href="#work">Skip to projects</a>
+    <header class="wrap">
+      <a class="logo" href="#top" aria-label="Home"
+        ><img src="edition/terminal.svg" width="48" height="36" alt=""
       /></a>
-      <div class="local micro">Kuala Lumpur, MY <time></time></div>
-      <nav id="nav" aria-label="Main">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="assets/Zamson-Lim-Resume.pdf" target="_blank" rel="noopener"
+      <nav aria-label="Main" id="navigation">
+        <a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a
+        ><a href="assets/Zamson-Lim-Resume.pdf" target="_blank" rel="noopener"
           >Résumé <svg><use href="#arr" /></svg
         ></a>
       </nav>
-      <a class="pill" href="#contact"
+      <a class="btn contact" href="#contact"
         >Get in touch <svg><use href="#arr" /></svg
       ></a>
-      <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <button class="menu" aria-expanded="false" aria-label="Menu" aria-controls="navigation">
         <i></i><i></i>
       </button>
     </header>
     <main>
-      <section class="intro" aria-label="Introduction">
-        <div class="screen">
-          <h1>Zamson Lim</h1>
-          <figure class="cast">
-            <img
-              src="edition/cast.webp"
-              alt="A graphite cast of David encircled by an orange orbit, dissolving into fragments."
-              width="2400"
-              height="1600"
-              fetchpriority="high"
-            />
-            <canvas aria-hidden="true"></canvas>
-            <div
-              class="grip"
-              role="group"
-              aria-label="Rotate sculpture with left and right arrow keys"
-              tabindex="0"
-            ></div>
-          </figure>
-          <div class="identity">
-            <div class="micro"><i class="dot"></i> Cybersecurity researcher</div>
-            <p>Malware research,<br />development<br />&amp; analysis<span>.</span></p>
+      <section class="story" aria-label="Cybersecurity portfolio">
+        <div class="viewport">
+          <div class="scene wrap">
+            <div class="headline">
+              <div class="kicker"><i></i>Cybersecurity researcher</div>
+              <h1>Zamson Lim<span>.</span></h1>
+              <div class="role" aria-live="polite">
+                <h2>Purple team<span> / </span>Malware research</h2>
+                <p>
+                  I develop malware in an isolated lab, study its behaviour and write detection rules for
+                  what the sensors miss.
+                </p>
+              </div>
+              <div class="actions">
+                <a href="#work" class="btn primary"
+                  >Explore work <svg><use href="#down" /></svg
+                ></a>
+                <button data-case="lab" class="btn secondary">
+                  Malware lab <svg><use href="#arr" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="device">
+              <div class="board" aria-hidden="true">
+                <canvas></canvas>
+                <div class="chip">
+                  <img
+                    class="purple"
+                    src="edition/purple.webp"
+                    width="1800"
+                    height="1800"
+                    alt=""
+                    fetchpriority="high"
+                  />
+                  <img
+                    class="red"
+                    src="edition/red.webp"
+                    width="1800"
+                    height="1800"
+                    alt=""
+                    fetchpriority="low"
+                  />
+                  <img
+                    class="blue"
+                    src="edition/blue.webp"
+                    width="1800"
+                    height="1800"
+                    alt=""
+                    fetchpriority="low"
+                  />
+                </div>
+              </div>
+              <div class="teams" role="group" aria-label="Choose a security focus">
+                <button data-focus="red" aria-pressed="false">
+                  <svg><use href="#term" /></svg>Red team
+                </button>
+                <button data-focus="purple" aria-pressed="true">
+                  <svg><use href="#mix" /></svg>Purple team
+                </button>
+                <button data-focus="blue" aria-pressed="false">
+                  <svg><use href="#blue" /></svg>Blue team
+                </button>
+              </div>
+            </div>
+            <div class="replay">
+              <div class="kicker"><i></i>Detection engineering</div>
+              <h2>Six check-ins.<br />One alert<span>.</span></h2>
+              <p>
+                In my lab, a single outbound connection looked routine. Six from the same source in one
+                minute triggered a Wazuh alert.
+              </p>
+              <div class="timeline" aria-label="Lab replay, six check-ins at ten-second intervals">
+                <div class="micro"><span>Lab replay</span><output>Wazuh alert</output></div>
+                <ol>
+                  <li>05s</li>
+                  <li>15s</li>
+                  <li>25s</li>
+                  <li>35s</li>
+                  <li>45s</li>
+                  <li>55s</li>
+                </ol>
+              </div>
+              <button data-case="lab" class="arrow">
+                Read the lab case study <svg><use href="#arr" /></svg>
+              </button>
+            </div>
+            <div class="dock">
+              <div class="social">
+                <a aria-label="GitHub" href="https://github.com/zamsonl" target="_blank" rel="noopener"
+                  ><svg><use href="#git" /></svg
+                ></a>
+                <a
+                  aria-label="LinkedIn"
+                  href="https://www.linkedin.com/in/zamson-lim-b16617374/"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg><use href="#in" /></svg
+                ></a>
+                <a aria-label="Email" href="mailto:zamsonlim@gmail.com"
+                  ><svg><use href="#mail" /></svg
+                ></a>
+              </div>
+              <a class="advance micro" href="#signal"
+                ><svg><use href="#down" /></svg>Scroll to inspect</a
+              >
+              <div class="location micro">
+                <svg><use href="#pin" /></svg>Kuala Lumpur, MY <time></time>
+              </div>
+            </div>
           </div>
-          <div class="turn micro">
-            <svg><use href="#turn" /></svg> Drag to rotate
-          </div>
-          <div class="baseline">
-            <a class="scroll" href="#work"
-              ><span class="circle"
-                ><svg><use href="#down" /></svg></span
-              >Explore work</a
+        </div>
+        <span id="signal" aria-hidden="true"></span>
+      </section>
+      <section class="projects wrap" id="work">
+        <div class="section-head">
+          <div class="kicker">01 <b>/</b> Case studies</div>
+          <h2>Selected work<span>.</span></h2>
+        </div>
+        <div class="grid">
+          <button class="project" id="purple" data-case="lab">
+            <span class="art console"
+              ><img loading="lazy" src="assets/c2-console-full.png" alt="C2 operator console in my lab"
+            /></span>
+            <span class="meta">Purple team <b>/</b> C++ &amp; Python</span>
+            <strong
+              >Malware lab <svg><use href="#arr" /></svg
+            ></strong>
+            <span class="blurb"
+              >I compared my C2 console with Wazuh logs and tested file integrity alerts against a Rust
+              simulation.</span
             >
-            <button class="motion micro" type="button" aria-pressed="true" aria-label="Motion">
-              <i aria-hidden="true"></i><span>Motion on</span>
+          </button>
+          <button class="project" id="research" data-case="aiqou">
+            <span class="art package" aria-hidden="true">
+              <span class="tree"
+                ><span class="file"
+                  ><svg><use href="#resume" /></svg>aiqou-1.0.25.vsix</span
+                >
+                <span class="row">Roo Code</span
+                ><span class="row extra">Partner software <b>+</b></span></span
+              >
+            </span>
+            <span class="meta">Malware research <b>/</b> Static analysis</span>
+            <strong
+              >Inside the aiqou extension <svg><use href="#arr" /></svg
+            ></strong>
+            <span class="blurb"
+              >I compared a VS Code extension with the original Roo Code project and found an extra module
+              that could download and run software.</span
+            >
+          </button>
+          <button class="project" id="incident" data-case="installer">
+            <span class="art incident" aria-hidden="true"
+              ><span class="process">
+                <span class="plot"><span>Infostealer</span>02:33</span><i></i>
+                <span class="plot"><span>Genuine installer</span>00:11</span><i></i>
+                <span class="plot clock"><span>14:31:37</span>14:34:10</span>
+              </span></span
+            >
+            <span class="meta">Blue team <b>/</b> Incident analysis</span>
+            <strong
+              >The fake Claude Code installer <svg><use href="#arr" /></svg
+            ></strong>
+            <span class="blurb"
+              >The real installer finished in 11 seconds. Windows records showed an infostealer was still
+              running.</span
+            >
+          </button>
+          <button class="project" id="demos" data-case="dashboards">
+            <span class="art map"
+              ><img
+                loading="lazy"
+                src="assets/packet-highway.jpg"
+                alt="Packet Highway network traffic visualisation"
+            /></span>
+            <span class="meta">Security operations <b>/</b> Interactive demos</span>
+            <strong
+              >SOC dashboards <svg><use href="#arr" /></svg
+            ></strong>
+            <span class="blurb"
+              >Three interactive dashboards for following network traffic, tracing packets and
+              investigating alerts using simulated data.</span
+            >
+          </button>
+        </div>
+        <div class="more">
+          <button class="arrow expand" aria-controls="other" aria-expanded="false">
+            More projects <span>+</span>
+          </button>
+          <div class="grid" id="other" hidden>
+            <button class="project" id="projects" data-case="ezforge">
+              <span class="art web"
+                ><img loading="lazy" src="assets/ezforge-january-2027.png" alt="Ezforge dashboard"
+              /></span>
+              <span class="meta">Client work <b>/</b> Web development</span
+              ><strong
+                >Ezforge <svg><use href="#arr" /></svg
+              ></strong>
+              <span class="blurb"
+                >A web application for retail sales, staff scheduling and payroll, built on Cloudflare
+                Workers.</span
+              >
+            </button>
+            <button class="project" id="workflow" data-case="models">
+              <span class="art ollama"
+                ><span
+                  ><svg><use href="#term" /></svg> Ollama <svg><use href="#right" /></svg> Qwen</span
+                ></span
+              >
+              <span class="meta">AI workflow <b>/</b> Model hosting</span
+              ><strong
+                >Local AI <svg><use href="#arr" /></svg
+              ></strong>
+              <span class="blurb"
+                >I run models using Kaggle and Colab notebooks and access them from a browser or
+                terminal.</span
+              >
             </button>
           </div>
-          <div class="statement">
-            <div class="micro"><i class="dot"></i>Purple team &amp; detection engineering</div>
-            <p>
-              I run malware in an isolated lab, watch what the sensors miss and turn those gaps into
-              detection rules.
-            </p>
+        </div>
+      </section>
+      <section class="exp" id="experience">
+        <div class="wrap">
+          <div class="kicker">02 <b>/</b> Experience</div>
+          <h2>Building a SOC<br />at Palmgold<span>.</span></h2>
+          <div class="job">
+            <div>
+              <h3>Network &amp; Security Administrator Intern</h3>
+              <p class="meta">May – August 2026 <b>/</b> Petaling Jaya</p>
+              <p>
+                I proposed a security operations centre to the head of IT at Palmgold Management. I set up
+                Wazuh and OpenSearch on a spare desktop, then ran the SOC for the rest of my internship.
+              </p>
+              <p>
+                I brought FortiGate, wireless access point and Active Directory logs into Wazuh alongside
+                Zeek traffic from the core and access switches.
+              </p>
+              <button class="btn primary" data-case="palmgold">
+                Read the case study <svg><use href="#arr" /></svg>
+              </button>
+            </div>
+            <div class="evidence">
+              <button class="zoom">
+                <img loading="lazy" src="assets/soc-dashboard.png" alt="Palmgold traffic overview" />
+              </button>
+              <div class="stats">
+                <div><strong>80+</strong>Windows endpoints</div>
+                <div><strong>13+</strong>Wazuh level for chat alerts</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
-      <section class="work" id="work">
-        <div class="section-title">
-          <h2>Selected work<span>.</span></h2>
-          <div class="micro">[ 01 &mdash; 06 ]</div>
-        </div>
-        <div class="folio">
-          <button class="piece lab" data-case="lab" id="purple" aria-haspopup="dialog">
-            <span class="frame"
-              ><canvas data-art="torus" aria-hidden="true"></canvas>
-              <span class="circle"
-                ><svg><use href="#arr" /></svg
-              ></span>
-            </span>
-            <span class="piece-caption"
-              ><span class="micro">01 /</span><strong>Malware lab</strong
-              ><span class="micro">Purple team</span></span
-            >
-          </button>
-          <button class="piece aiqou" data-case="aiqou" id="research" aria-haspopup="dialog">
-            <span class="frame"
-              ><canvas data-art="terrain" aria-hidden="true"></canvas>
-              <span class="circle"
-                ><svg><use href="#arr" /></svg
-              ></span>
-            </span>
-            <span class="piece-caption"
-              ><span class="micro">02 /</span><strong>Inside the aiqou extension</strong
-              ><span class="micro">Static analysis</span></span
-            >
-          </button>
-          <button class="piece installer" data-case="installer" id="incident" aria-haspopup="dialog">
-            <span class="frame"
-              ><canvas data-art="echo" aria-hidden="true"></canvas>
-              <span class="circle"
-                ><svg><use href="#arr" /></svg
-              ></span>
-            </span>
-            <span class="piece-caption"
-              ><span class="micro">03 /</span><strong>The fake Claude Code installer</strong
-              ><span class="micro">Incident analysis</span></span
-            >
-          </button>
-          <button class="piece ezforge" data-case="ezforge" id="projects" aria-haspopup="dialog">
-            <span class="frame"
-              ><img loading="lazy" src="assets/ezforge-january-2027.png" alt="" />
-              <span class="circle"
-                ><svg><use href="#arr" /></svg
-              ></span>
-            </span>
-            <span class="piece-caption"
-              ><span class="micro">04 /</span><strong>Ezforge</strong
-              ><span class="micro">Website design</span></span
-            >
-          </button>
-          <button class="piece models" data-case="models" id="workflow" aria-haspopup="dialog">
-            <span class="frame"
-              ><canvas data-art="lattice" aria-hidden="true"></canvas>
-              <span class="circle"
-                ><svg><use href="#arr" /></svg
-              ></span>
-            </span>
-            <span class="piece-caption"
-              ><span class="micro">05 /</span><strong>Local AI</strong
-              ><span class="micro">AI workflow</span></span
-            >
-          </button>
-          <button class="piece dashboards" data-case="dashboards" id="demos" aria-haspopup="dialog">
-            <span class="frame"
-              ><img loading="lazy" src="assets/packet-highway.jpg" alt="" />
-              <span class="circle"
-                ><svg><use href="#arr" /></svg
-              ></span>
-            </span>
-            <span class="piece-caption"
-              ><span class="micro">06 /</span><strong>SOC dashboards</strong
-              ><span class="micro">Data visualisation</span></span
-            >
-          </button>
-        </div>
-      </section>
-      <section id="about">
-        <div class="section-title">
+      <section class="profile wrap" id="about">
+        <div class="section-head">
+          <div class="kicker">03 <b>/</b> About</div>
           <h2>About me<span>.</span></h2>
-          <a class="pill outline" href="assets/Zamson-Lim-Resume.pdf" download
-            >Résumé <svg><use href="#down" /></svg
-          ></a>
         </div>
-        <div class="profile">
-          <div class="mark"><canvas data-art="coil" aria-hidden="true"></canvas></div>
-          <div class="bio">
-            <div class="micro"><i class="dot"></i> Kuala Lumpur, Malaysia</div>
+        <div class="bio">
+          <div>
             <p>
-              I’m in my final year of a BSc in Computer Science (Cyber Security) at Asia Pacific
-              University.
+              I’m in my final year of a BSc (Hons) in Computer Science (Cyber Security) at Asia Pacific
+              University in Kuala Lumpur.
             </p>
             <p>
               I love developing malware, researching how it behaves and detonating samples in my isolated
@@ -211,81 +359,38 @@
               operations.
             </p>
           </div>
-        </div>
-        <div class="record" id="experience">
-          <div class="micro">Experience</div>
-          <div>
-            <h3>Network &amp; Security<br />Administrator Intern</h3>
-            <p>Palmgold Management Sdn Bhd</p>
-          </div>
-          <div>
-            <div class="micro">May — August 2026</div>
-            <p>
-              I set up Wazuh and OpenSearch on a spare desktop and brought logs from 80+ Windows machines,
-              the firewall, wireless access points and network switches into one place.
-            </p>
-            <button class="arrow" data-case="palmgold">
-              How I built the SOC <svg><use href="#arr" /></svg>
+          <div class="details">
+            <button id="skills" data-case="skills">
+              Technical skills <svg><use href="#arr" /></svg>
             </button>
-          </div>
-        </div>
-        <div class="record">
-          <div class="micro">Education</div>
-          <div>
-            <h3>Computer Science<br />(Cyber Security)</h3>
-            <p>Asia Pacific University</p>
-          </div>
-          <div>
-            <div class="micro">2024 — 2027</div>
-            <p>
-              BSc (Hons). Network security, digital forensics and secure development, including analysing
-              a suspicious file in Autopsy.
-            </p>
-            <button class="arrow" data-case="training">
-              View certificates <svg><use href="#arr" /></svg>
+            <button data-case="training">
+              Certificates <svg><use href="#arr" /></svg>
             </button>
-          </div>
-        </div>
-        <div class="record" id="skills">
-          <div class="micro">Skills</div>
-          <div>
-            <h3>Detection, analysis<br />&amp; development</h3>
-          </div>
-          <div>
-            <p>
-              Wazuh, Zeek, OpenSearch, Proxmox, Windows Server, Linux, C++, Python, Rust and JavaScript.
-            </p>
-            <button class="arrow" data-case="skills">
-              Where I used each tool <svg><use href="#arr" /></svg>
-            </button>
+            <a download href="assets/Zamson-Lim-Resume.pdf"
+              >Download résumé <svg><use href="#down" /></svg
+            ></a>
           </div>
         </div>
       </section>
     </main>
     <footer id="contact">
-      <div class="footer-inner">
-        <div class="end-top">
-          <div class="micro">Open to graduate roles</div>
-          <a class="arrow" href="#top"
-            >Back to top <svg class="up"><use href="#down" /></svg
-          ></a>
-        </div>
-        <a class="reach" href="mailto:zamsonlim@gmail.com"
-          >Get in touch<svg><use href="#arr" /></svg
+      <div class="wrap">
+        <div class="kicker"><i></i> Open to graduate roles</div>
+        <h2>Get in touch<span>.</span></h2>
+        <a class="email" href="mailto:zamsonlim@gmail.com"
+          >zamsonlim@gmail.com <svg><use href="#arr" /></svg
         ></a>
-        <div class="end-links">
-          <a href="mailto:zamsonlim@gmail.com">zamsonlim@gmail.com</a>
+        <div class="end">
+          <span class="micro">© 2026 Zamson Lim</span>
           <a href="https://github.com/zamsonl" target="_blank" rel="noopener"
             >GitHub <svg><use href="#arr" /></svg
           ></a>
           <a href="https://www.linkedin.com/in/zamson-lim-b16617374/" target="_blank" rel="noopener"
             >LinkedIn <svg><use href="#arr" /></svg
           ></a>
-        </div>
-        <div class="end-note micro">
-          <span>© 2026 Zamson Lim</span
-          ><a href="https://open.smk.dk/artwork/image/KAS2232" target="_blank" rel="noopener"
-            >David scan · SMK <svg><use href="#arr" /></svg
+          <button class="motion" aria-label="Motion" aria-pressed="true">Motion on</button>
+          <a class="back" href="#top"
+            >Back to top <svg><use href="#down" /></svg
           ></a>
         </div>
       </div>
@@ -422,7 +527,7 @@
         >Read the investigation on LinkedIn <svg><use href="#arr" /></svg
       ></a>
     </template>
-    <template id="case-ezforge" data-section="04 / Client work">
+    <template id="case-ezforge" data-section="05 / Client work">
       <h2>Ezforge</h2>
       <p>
         Ezforge run retail booths at shopping centres. The owner was tracking sales, staff rosters and pay
@@ -449,7 +554,7 @@
       </p>
       <p>The system holds the client’s staff and payroll data, so I’ve kept the application private.</p>
     </template>
-    <template id="case-models" data-section="05 / AI workflow">
+    <template id="case-models" data-section="06 / AI workflow">
       <h2>Local AI</h2>
       <p>
         I also use Kaggle and Google Colab to run models such as Qwen for experiments. My no-gpu-local-ai
@@ -479,7 +584,7 @@
         >no-gpu-local-ai on GitHub <svg><use href="#arr" /></svg
       ></a>
     </template>
-    <template id="case-dashboards" data-section="06 / Data visualisation">
+    <template id="case-dashboards" data-section="04 / Data visualisation">
       <h2>SOC dashboards</h2>
       <p>
         I built three interactive views of network activity to help analysts follow traffic, inspect

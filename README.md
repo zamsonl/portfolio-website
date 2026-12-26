@@ -1,25 +1,24 @@
 # Zamson Lim · Cybersecurity portfolio
 
-## The sandbox
+[Open the portfolio](https://zamsonl.github.io/portfolio-website/)
 
-The four specimens, glass chamber, project icons, server rack and portrait badge were modelled in Blender. Select a miniature to change the specimen and its lighting. Each view uses a 2400 × 2400 still and loads a 1600 × 1600 animation only for the selected specimen. These filenames are labels for illustrations. The portfolio contains no executable samples.
+## Lab and case studies
 
-| Specimen | Appearance | Direct link parameter |
-| --- | --- | --- |
-| RAT.dll | Red glass with curved spikes | `?family=rat` |
-| ransomware.exe | A violet nucleus with branching tendrils | `?family=ransomware` |
-| infostealer.dll | Translucent bell and trailing filaments | `?family=infostealer` |
-| spyware.dll | A cluster of eyes surrounded by fangs and tendrils | `?family=spyware` |
+Select Red team, Purple team or Blue team to explore offensive security, malware research and detection engineering. Each view links to the relevant case study. The three processor illustrations are transparent Blender renders. The circuit traces are drawn in the browser.
 
-Select the chamber to open the corresponding case study. Drag horizontally or press the left and right arrow keys to scrub through a five-second Blender render. Home restores the opening view. With reduced motion or data saving enabled, the chamber starts as a still image.
+Scroll through the lab replay to see six check-ins lead to a Wazuh alert. It illustrates a one-minute lab observation. No executable samples or live monitoring are involved. Reduced motion and the footer motion control disable the pinned replay. The same timeline is available in the Malware lab case study.
 
-## Scrolling
+The four security cases cover the malware lab, a VS Code extension audit, an installer investigation and interactive SOC dashboards. The dashboards use simulated data. Open More projects for the Ezforge application and local AI experiments.
 
-The scale around the chamber turns with the page. The project waveform changes colour with the selected project. The rack assembles from four transparent renders and the badge swings into view. The globe uses land outlines from the world-atlas data in the traffic map demo. Its routes are decorative.
+## Site files
 
-The page respects reduced motion. Serve the site over HTTP to enable the entrance and contact lettering modules.
+Serve the repository root over HTTP. The static site uses HTML, CSS and JavaScript with no build step. The page and case study text live in `index.html`. Styles, interaction code, circuit animation and processor renders are in `edition/`. The screenshots and résumé live in `assets/`. Interactive dashboard demos are in `demos/`.
 
 ## Credits
+
+The portfolio uses Inter Tight and IBM Plex Mono with licences in `edition/`. [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) handles scroll animation.
+
+### Additional assets
 
 Host Grotesk and JetBrains Mono are self-hosted with licences in `assets/fonts/`. The monitoring section uses the [Wazuh logo](https://wazuh.com/uploads/2026/06/wazuh-logo-square.png) and the [Proxmox media kit](https://proxmox.com/en/about/company-details/media-kit).
 
