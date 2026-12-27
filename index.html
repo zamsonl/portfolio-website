@@ -21,6 +21,7 @@
     <link rel="preload" as="font" type="font/woff2" href="edition/grotesk.woff2" crossorigin />
     <link rel="preload" as="image" href="edition/purple.webp" fetchpriority="high" />
     <link rel="stylesheet" href="edition/lab.css" />
+    <link rel="stylesheet" href="edition/exhibits.css" />
     <script defer src="edition/gsap.min.js"></script>
     <script defer src="edition/ScrollTrigger.min.js"></script>
     <script type="module" src="edition/lab.js"></script>
@@ -180,9 +181,7 @@
         </div>
         <div class="grid">
           <button class="project" id="purple" data-case="lab">
-            <span class="art console"
-              ><img loading="lazy" src="assets/c2-console-full.png" alt="C2 operator console in my lab"
-            /></span>
+            <span class="art" aria-hidden="true" data-scene="lab"></span>
             <span class="meta">Purple team</span>
             <strong
               >Malware lab <svg><use href="#arr" /></svg
@@ -193,12 +192,7 @@
             >
           </button>
           <button class="project" id="research" data-case="aiqou">
-            <span class="art package"
-              ><img
-                loading="lazy"
-                src="edition/module.webp"
-                alt="Cutaway of aiqou.vsix with the extra module highlighted in orange"
-            /></span>
+            <span class="art" aria-hidden="true" data-scene="vsix"></span>
             <span class="meta">Static analysis</span>
             <strong
               >Inside the aiqou extension <svg><use href="#arr" /></svg
@@ -209,13 +203,7 @@
             >
           </button>
           <button class="project" id="incident" data-case="installer">
-            <span class="art incident" aria-hidden="true"
-              ><span class="process">
-                <span class="plot"><span>Infostealer</span>02:33</span><i></i>
-                <span class="plot"><span>Genuine installer</span>00:11</span><i></i>
-                <span class="plot clock"><span>14:31:37</span>14:34:10</span>
-              </span></span
-            >
+            <span class="art" aria-hidden="true" data-scene="trace"></span>
             <span class="meta">Incident analysis</span>
             <strong
               >The fake Claude Code installer <svg><use href="#arr" /></svg
@@ -226,12 +214,7 @@
             >
           </button>
           <button class="project" id="demos" data-case="dashboards">
-            <span class="art map"
-              ><img
-                loading="lazy"
-                src="assets/packet-highway.jpg"
-                alt="Packet Highway network traffic visualisation"
-            /></span>
+            <span class="art" aria-hidden="true" data-scene="screens"></span>
             <span class="meta">Interactive demos</span>
             <strong
               >SOC dashboards <svg><use href="#arr" /></svg
@@ -248,9 +231,7 @@
           </button>
           <div class="grid" id="other" hidden>
             <button class="project" id="projects" data-case="ezforge">
-              <span class="art web"
-                ><img loading="lazy" src="assets/ezforge-january-2027.png" alt="Ezforge dashboard"
-              /></span>
+              <span class="art" aria-hidden="true" data-scene="store"></span>
               <span class="meta">Web development</span
               ><strong
                 >Ezforge <svg><use href="#arr" /></svg
@@ -261,12 +242,7 @@
               >
             </button>
             <button class="project" id="workflow" data-case="models">
-              <span class="art compute"
-                ><img
-                  loading="lazy"
-                  src="edition/compute.webp"
-                  alt="Illustration of a GPU used for model inference"
-              /></span>
+              <span class="art" aria-hidden="true" data-scene="gpu"></span>
               <span class="meta">Model hosting</span
               ><strong
                 >Local AI <svg><use href="#arr" /></svg
@@ -285,7 +261,7 @@
               <div class="kicker">Experience</div>
               <h2>Building a SOC<br />at Palmgold</h2>
             </div>
-            <img class="rack" src="edition/stack.webp" loading="lazy" width="1320" height="792" alt="" />
+            <div class="array" data-scene="rack" aria-hidden="true"></div>
           </div>
           <div class="job">
             <div>
@@ -304,14 +280,37 @@
               </button>
             </div>
             <div class="evidence">
-              <button class="zoom">
-                <img
-                  loading="lazy"
-                  src="assets/soc-dashboard-thumb.jpg"
-                  data-full="assets/soc-dashboard.png"
-                  alt="Palmgold traffic overview"
-                />
-              </button>
+              <div class="gallery" data-gallery>
+                <div class="rail" role="group" aria-label="SOC screenshots">
+                  <button aria-pressed="true">Traffic</button
+                  ><button aria-pressed="false">Threat hunting</button
+                  ><button aria-pressed="false">Chat alerts</button>
+                </div>
+                <div class="gallery-panes">
+                  <button class="zoom">
+                    <img
+                      loading="lazy"
+                      src="assets/soc-dashboard-thumb.jpg"
+                      data-full="assets/soc-dashboard.png"
+                      alt="Palmgold traffic overview"
+                    /></button
+                  ><button class="zoom" hidden>
+                    <img
+                      loading="lazy"
+                      src="assets/wazuh-hunting-thumb.jpg"
+                      data-full="assets/wazuh-hunting-full.png"
+                      alt="Threat hunting in Wazuh"
+                    /></button
+                  ><button class="zoom" hidden>
+                    <img
+                      loading="lazy"
+                      src="assets/soc-bot-thumb.jpg"
+                      data-full="assets/soc-bot-full.png"
+                      alt="Alert bot messages from the SOC"
+                    />
+                  </button>
+                </div>
+              </div>
               <div class="stats">
                 <div><strong>80+</strong>Windows endpoints</div>
                 <div><strong>13+</strong>Wazuh alert threshold for chat</div>
@@ -321,39 +320,71 @@
         </div>
       </section>
       <section class="profile wrap" id="about">
-        <div class="section-head">
-          <div class="kicker">Kuala Lumpur, Malaysia</div>
-          <h2>About me</h2>
+        <div class="about-copy">
+          <div class="section-head">
+            <div class="kicker">Kuala Lumpur, Malaysia</div>
+            <h2>About me</h2>
+          </div>
+          <div class="bio">
+            <div>
+              <p>
+                I’m in my final year of a BSc (Hons) in Computer Science (Cyber Security) at Asia Pacific
+                University in Kuala Lumpur.
+              </p>
+              <p>
+                My favourite part of malware research is detonating a sample in a virtual machine, then
+                piecing together what happened from the logs.
+              </p>
+              <p>
+                I’m looking for a graduate role in purple teaming, detection engineering or security
+                operations.
+              </p>
+            </div>
+            <div class="details">
+              <button id="skills" data-case="skills">
+                Technical skills <svg><use href="#arr" /></svg>
+              </button>
+              <button data-case="training">
+                Certificates <svg><use href="#arr" /></svg>
+              </button>
+              <a download href="assets/Zamson-Lim-Resume.pdf"
+                >Download résumé <svg><use href="#down" /></svg
+              ></a>
+            </div>
+          </div>
         </div>
-        <div class="bio">
-          <div>
-            <p>
-              I’m in my final year of a BSc (Hons) in Computer Science (Cyber Security) at Asia Pacific
-              University in Kuala Lumpur.
-            </p>
-            <p>
-              My favourite part of malware research is detonating a sample in a virtual machine, then piecing
-              together what happened from the logs.
-            </p>
-            <p>
-              I’m looking for a graduate role in purple teaming, detection engineering or security operations.
-            </p>
-          </div>
-          <div class="details">
-            <button id="skills" data-case="skills">
-              Technical skills <svg><use href="#arr" /></svg>
-            </button>
-            <button data-case="training">
-              Certificates <svg><use href="#arr" /></svg>
-            </button>
-            <a download href="assets/Zamson-Lim-Resume.pdf"
-              >Download résumé <svg><use href="#down" /></svg
-            ></a>
-          </div>
+        <div class="pass-hanger">
+          <div class="pass-cord" aria-hidden="true"></div>
+          <button class="pass" aria-label="Flip Zamson’s profile card" aria-pressed="false">
+            <span class="badge-face">
+              <span class="pass-top"
+                ><img src="edition/terminal.svg" width="30" alt="" /><svg viewBox="0 0 25 24">
+                  <path d="M6 8q3 4 0 8 M10 6q4 6 0 12 M14 4q5 8 0 16 M18 2q6 10 0 20" /></svg
+              ></span>
+              <img
+                class="portrait"
+                loading="lazy"
+                src="assets/zamson-680.webp"
+                width="680"
+                height="453"
+                alt="Zamson Lim"
+              />
+              <strong>Zamson Lim</strong><span class="discipline">Cybersecurity researcher</span>
+              <span class="pass-foot"><i></i><span class="flip-sign">Flip ↻</span></span>
+            </span>
+            <span class="badge-face reverse">
+              <span class="pass-top">Kuala Lumpur, MY</span>
+              <svg viewBox="0 0 188 142" class="print" aria-hidden="true"></svg>
+              <strong>Purple team</strong>
+              <span class="discipline">Malware research &amp; detection engineering</span>
+              <span class="pass-foot"><i></i><span class="flip-sign">Flip ↻</span></span>
+            </span>
+          </button>
         </div>
       </section>
     </main>
     <footer id="contact">
+      <canvas class="wave" aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="kicker"><i></i> Open to graduate roles</div>
         <h2>Contact</h2>
@@ -380,6 +411,7 @@
         <button class="return" hidden>
           <svg><use href="#arr" /></svg> Skills</button
         ><span class="micro"></span><button aria-label="Close case" class="close" autofocus></button>
+        <div class="read-meter" aria-hidden="true"></div>
       </div>
       <article></article>
     </dialog>
@@ -392,29 +424,27 @@
         I wrote a command-and-control framework in C++ and its server listener in Python. My console gave me a
         record of every check-in, so I could see which ones showed up in Wazuh.
       </p>
+
+      <section class="instrument pulse-demo">
+        <div class="counter-line">
+          <strong>Network check-ins</strong><span class="micro" data-count>Wazuh alert</span>
+        </div>
+        <div data-scene="beats"></div>
+        <div class="counter-line">
+          <span class="micro">60-second window</span><button class="replay-pulse">Replay ↻</button>
+        </div>
+      </section>
+      <p>
+        In the lab, I set Wazuh to flag six connections from the same source in a minute. One connection on
+        its own was too common to be useful.
+      </p>
+      <p>The firewall showed one shared address. DNS logs helped me identify the machine behind it.</p>
       <figure>
         <button class="zoom">
           <img src="assets/c2-console-full.png" alt="My C2 console in the isolated lab" />
         </button>
         <figcaption>The C++ framework and Python listener</figcaption>
       </figure>
-      <h3>Six events, one alert</h3>
-      <p>
-        In the lab, I set Wazuh to flag six connections from the same source in a minute. One connection on
-        its own was too common to be useful.
-      </p>
-      <div class="chart signals" aria-label="Six check-ins at ten second intervals">
-        <div class="micro">Network timeline</div>
-        <ol class="ticks">
-          <li>05s</li>
-          <li>15s</li>
-          <li>25s</li>
-          <li>35s</li>
-          <li>45s</li>
-          <li>55s</li>
-        </ol>
-        <p>The firewall showed one shared address. DNS logs helped me identify the machine behind it.</p>
-      </div>
       <h3>Ransomware simulation in Rust</h3>
       <p>
         My Rust simulation only changed decoy files in one folder. Wazuh also flagged overnight scans on other
@@ -453,6 +483,10 @@
         A video promised free access to premium AI models in VS Code. The offer came with a file called
         aiqou-1.0.25.vsix. I wanted to know what else I’d be installing.
       </p>
+      <div class="instrument package-view">
+        <div data-scene="vsix" aria-hidden="true"></div>
+        <button class="toggle-layer" aria-pressed="true">Close package</button>
+      </div>
       <div class="chart numbers">
         <div><strong>36.6 MB</strong><span class="micro">Extension bundle</span></div>
         <div><strong>37,309</strong><span class="micro">String table entries</span></div>
@@ -483,13 +517,22 @@
         genuine app worked. When I reviewed the laptop’s Windows records, I found a second process running
         alongside the installer.
       </p>
-      <div class="chart timechart">
-        <div class="micro">25 November 2026 &nbsp; / &nbsp; UTC+8</div>
-        <div>Infostealer <span>2 min 33 s</span></div>
-        <div class="track"></div>
-        <div>Genuine installer <span>11 s</span></div>
-        <div class="track brief"></div>
-        <div class="micro">14:31:37 <span>14:34:10</span></div>
+      <div class="instrument investigation">
+        <div class="counter-line micro"><span>25 Nov 2026 · UTC+8</span><time>14:34:10</time></div>
+        <div data-scene="trace"></div>
+        <input
+          type="range"
+          class="scrub"
+          min="0"
+          max="153"
+          value="153"
+          aria-label="Time into the investigation"
+        />
+        <div class="moments" role="group" aria-label="Jump to incident time">
+          <button data-second="0">Start</button><button data-second="51">Install begins</button
+          ><button data-second="62">Install ends</button><button data-second="153">End</button>
+        </div>
+        <p class="finding">The infostealer stops after 153 seconds.</p>
       </div>
       <p>
         The infostealer started at 14:31:37. The genuine installer ran from 14:32:28 to 14:32:39. By the time
@@ -511,6 +554,13 @@
         The owner of Ezforge used to track sales, shifts and pay by hand across several retail booths. She’s
         used the web app I built for those tasks since September 2026.
       </p>
+      <div class="instrument payroll">
+        <div class="ledger" aria-hidden="true">
+          <span style="--row: 0"></span><span style="--row: 1"></span><span style="--row: 2"></span
+          ><span style="--row: 3"></span><span style="--row: 4"></span><span style="--row: 5"></span>
+        </div>
+        <div class="pipeline"><span>Shifts</span><i></i><span>Payroll</span><i></i><span>Payslips</span></div>
+      </div>
       <figure>
         <button class="zoom">
           <img src="assets/ezforge-january-2027.png" alt="Ezforge booth operations dashboard, January 2027" />
@@ -532,9 +582,9 @@
         I run Qwen on a GPU in a Kaggle or Colab notebook. My laptop connects to Ollama in the notebook
         through a browser or terminal.
       </p>
-      <div class="chart path">
-        <span>Qwen</span><svg><use href="#arr" /></svg><span>Ollama</span><svg><use href="#arr" /></svg
-        ><span>Chat client</span>
+      <div class="instrument inference">
+        <div data-scene="gpu" aria-hidden="true"></div>
+        <div class="pipeline"><span>Qwen</span><i></i><span>Ollama</span><i></i><span>Chat client</span></div>
       </div>
       <p>
         The notebooks handle setup and model loading, with an authenticated gateway and a Cloudflare tunnel
@@ -560,43 +610,53 @@
         I built three interactive views of network activity to help analysts follow traffic, inspect alerts
         and trace individual packets. Each demo runs on simulated data.
       </p>
-      <h3>Packet Highway</h3>
-      <a class="demo" href="demos/soc-packet-highway.html" target="_blank" rel="noopener"
-        ><img loading="lazy" src="assets/packet-highway.jpg" alt="Packet Highway dashboard" /><span
-          >Open demo <svg><use href="#arr" /></svg></span
-      ></a>
-      <a
-        class="arrow"
-        href="https://github.com/zamsonl/portfolio-website/blob/main/demos/soc-packet-highway.html"
-        target="_blank"
-        rel="noopener"
-        >Source code <svg><use href="#arr" /></svg
-      ></a>
-      <h3>SOC Traffic Map</h3>
-      <a class="demo" href="demos/soc-traffic-map.html?demo=1" target="_blank" rel="noopener"
-        ><img loading="lazy" src="assets/traffic-map.jpg" alt="SOC Traffic Map dashboard" /><span
-          >Open demo <svg><use href="#arr" /></svg></span
-      ></a>
-      <a
-        class="arrow"
-        href="https://github.com/zamsonl/portfolio-website/blob/main/demos/soc-traffic-map.html"
-        target="_blank"
-        rel="noopener"
-        >Source code <svg><use href="#arr" /></svg
-      ></a>
-      <h3>SOC Alert Console</h3>
-      <a class="demo" href="demos/soc-alert-console.html?demo=1" target="_blank" rel="noopener"
-        ><img loading="lazy" src="assets/alert-console.jpg" alt="SOC Alert Console dashboard" /><span
-          >Open demo <svg><use href="#arr" /></svg></span
-      ></a>
-      <a
-        class="arrow"
-        href="https://github.com/zamsonl/portfolio-website/blob/main/demos/soc-alert-console.html"
-        target="_blank"
-        rel="noopener"
-        >Source code <svg><use href="#arr" /></svg
-      ></a>
-    </template>
+      <div class="gallery demos" data-gallery>
+        <div class="rail" role="group" aria-label="Choose a dashboard">
+          <button aria-pressed="true">Packet Highway</button><button aria-pressed="false">Traffic Map</button
+          ><button aria-pressed="false">Alert Console</button>
+        </div>
+        <div class="gallery-panes">
+          <div>
+            <a class="demo" href="demos/soc-packet-highway.html" target="_blank" rel="noopener"
+              ><img loading="lazy" src="assets/packet-highway.jpg" alt="Packet Highway dashboard" /><span
+                >Open demo <svg><use href="#arr" /></svg></span
+            ></a>
+            <a
+              class="arrow"
+              href="https://github.com/zamsonl/portfolio-website/blob/main/demos/soc-packet-highway.html"
+              target="_blank"
+              rel="noopener"
+              >Source code <svg><use href="#arr" /></svg
+            ></a>
+          </div>
+          <div hidden>
+            <a class="demo" href="demos/soc-traffic-map.html?demo=1" target="_blank" rel="noopener"
+              ><img loading="lazy" src="assets/traffic-map.jpg" alt="SOC Traffic Map dashboard" /><span
+                >Open demo <svg><use href="#arr" /></svg></span
+            ></a>
+            <a
+              class="arrow"
+              href="https://github.com/zamsonl/portfolio-website/blob/main/demos/soc-traffic-map.html"
+              target="_blank"
+              rel="noopener"
+              >Source code <svg><use href="#arr" /></svg
+            ></a>
+          </div>
+          <div hidden>
+            <a class="demo" href="demos/soc-alert-console.html?demo=1" target="_blank" rel="noopener"
+              ><img loading="lazy" src="assets/alert-console.jpg" alt="SOC Alert Console dashboard" /><span
+                >Open demo <svg><use href="#arr" /></svg></span
+            ></a>
+            <a
+              class="arrow"
+              href="https://github.com/zamsonl/portfolio-website/blob/main/demos/soc-alert-console.html"
+              target="_blank"
+              rel="noopener"
+              >Source code <svg><use href="#arr" /></svg
+            ></a>
+          </div>
+        </div></div
+    ></template>
     <template id="case-palmgold" data-section="Experience / Palmgold">
       <h2>Building the SOC at Palmgold</h2>
       <p>
@@ -604,23 +664,33 @@
         operations centre to the head of IT. I started on a spare desktop and ran the system through the end
         of my internship.
       </p>
+      <div class="instrument office-case">
+        <div data-scene="rack" aria-hidden="true"></div>
+        <div class="gallery" data-gallery>
+          <div class="rail" role="group" aria-label="Log sources">
+            <button aria-pressed="true">Network</button><button aria-pressed="false">Firewall</button
+            ><button aria-pressed="false">Windows</button>
+          </div>
+          <div class="gallery-panes">
+            <div>Zeek recorded connections and DNS lookups from the core and access switches.</div>
+            <div hidden>
+              FortiGate and access point logs let me compare firewall alerts with wireless activity.
+            </div>
+            <div hidden>
+              I could check Active Directory events alongside logs from more than 80 domain-joined PCs.
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="chart numbers">
         <div><strong>80+</strong><span class="micro">Windows PCs</span></div>
         <div><strong>13+</strong><span class="micro">Alert level for chat</span></div>
       </div>
-      <h3>One place to investigate alerts</h3>
+      <h3>Collecting the logs</h3>
       <p>
-        I set up Wazuh and OpenSearch on a Proxmox host in the office. I brought FortiGate firewall logs,
-        wireless access point logs and Active Directory events into Wazuh so I could compare them with network
-        and endpoint activity.
-      </p>
-      <p>
-        I mirrored traffic from the core and access switches to Zeek using SPAN ports. Zeek’s connection and
-        DNS logs helped me trace activity back to individual devices.
-      </p>
-      <p>
-        I used Group Policy to deploy Wazuh agents to more than 80 domain-joined Windows PCs. The installer
-        logged the result on each machine and could run again without duplicating the installation.
+        I set up Wazuh and OpenSearch on a Proxmox host in the office. I mirrored traffic to Zeek over SPAN
+        ports and deployed Wazuh agents through Group Policy. The installer logged its result on each PC and
+        could run again without installing a second copy.
       </p>
       <figure>
         <button class="zoom">
@@ -744,58 +814,71 @@
     </template>
     <template id="case-training" data-section="About / Education">
       <h2>Certificates</h2>
-      <h3>Cisco Ethical Hacker</h3>
-      <p>September 2026</p>
-      <button class="zoom">
-        <img
-          loading="lazy"
-          src="assets/cert-ethical-hacker-full.png"
-          alt="Cisco Ethical Hacker certificate"
-        />
-      </button>
-
-      <h3>ELITE TecForte SOC Programme</h3>
-      <p>March 2026</p>
-      <button class="zoom">
-        <img
-          loading="lazy"
-          src="assets/tecforte-soc-full.jpg"
-          alt="ELITE TecForte SOC Programme certificate"
-        />
-      </button>
-
-      <h3>Red Hat System Administration I</h3>
-      <p>December 2025 · 40 credit hours</p>
-      <button class="zoom">
-        <img
-          loading="lazy"
-          src="assets/redhat-rh124-full.png"
-          alt="Red Hat System Administration I certificate"
-        />
-      </button>
-      <a
-        class="arrow"
-        target="_blank"
-        rel="noopener"
-        href="https://www.credly.com/badges/7cf5cf93-d526-4292-83e8-bc2370ca5267"
-        >Verify on Credly <svg><use href="#arr" /></svg
-      ></a>
-      <h3>Red Hat System Administration II</h3>
-      <p>December 2025 · 40 credit hours</p>
-      <button class="zoom">
-        <img
-          loading="lazy"
-          src="assets/redhat-rh134-full.png"
-          alt="Red Hat System Administration II certificate"
-        />
-      </button>
-      <a
-        class="arrow"
-        target="_blank"
-        rel="noopener"
-        href="https://www.credly.com/badges/de7ab529-d7da-4449-8a4f-2e252888b4da"
-        >Verify on Credly <svg><use href="#arr" /></svg
-      ></a>
-    </template>
+      <div class="gallery certs" data-gallery>
+        <div class="rail" role="group" aria-label="Choose a certificate">
+          <button aria-pressed="true">Cisco</button><button aria-pressed="false">TecForte</button
+          ><button aria-pressed="false">RH124</button><button aria-pressed="false">RH134</button>
+        </div>
+        <div class="gallery-panes">
+          <div>
+            <h3>Cisco Ethical Hacker</h3>
+            <p>September 2026</p>
+            <button class="zoom">
+              <img
+                loading="lazy"
+                src="assets/cert-ethical-hacker-full.png"
+                alt="Cisco Ethical Hacker certificate"
+              />
+            </button>
+          </div>
+          <div hidden>
+            <h3>ELITE TecForte SOC Programme</h3>
+            <p>March 2026</p>
+            <button class="zoom">
+              <img
+                loading="lazy"
+                src="assets/tecforte-soc-full.jpg"
+                alt="ELITE TecForte SOC Programme certificate"
+              />
+            </button>
+          </div>
+          <div hidden>
+            <h3>Red Hat System Administration I</h3>
+            <p>December 2025 · 40 credit hours</p>
+            <button class="zoom">
+              <img
+                loading="lazy"
+                src="assets/redhat-rh124-full.png"
+                alt="Red Hat System Administration I certificate"
+              />
+            </button>
+            <a
+              class="arrow"
+              target="_blank"
+              rel="noopener"
+              href="https://www.credly.com/badges/7cf5cf93-d526-4292-83e8-bc2370ca5267"
+              >Verify on Credly <svg><use href="#arr" /></svg
+            ></a>
+          </div>
+          <div hidden>
+            <h3>Red Hat System Administration II</h3>
+            <p>December 2025 · 40 credit hours</p>
+            <button class="zoom">
+              <img
+                loading="lazy"
+                src="assets/redhat-rh134-full.png"
+                alt="Red Hat System Administration II certificate"
+              />
+            </button>
+            <a
+              class="arrow"
+              target="_blank"
+              rel="noopener"
+              href="https://www.credly.com/badges/de7ab529-d7da-4449-8a4f-2e252888b4da"
+              >Verify on Credly <svg><use href="#arr" /></svg
+            ></a>
+          </div>
+        </div></div
+    ></template>
   </body>
 </html>

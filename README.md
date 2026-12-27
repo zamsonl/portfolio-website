@@ -10,15 +10,19 @@ Scroll through the lab replay to see six check-ins lead to a Wazuh alert. It ill
 
 The four security cases cover the malware lab, a VS Code extension audit, an installer investigation and interactive SOC dashboards. The dashboards use simulated data. Open More projects for the Ezforge application and local AI experiments.
 
+Use the timeline in the installer investigation to compare the two processes second by second. The extension audit opens into a cutaway of the package. In Experience, choose a view to see the original SOC screenshots. Click the pass in About to turn it over.
+
 ## Site files
 
 Serve the repository root over HTTP. The static site uses HTML, CSS and JavaScript with no build step. The page and case study text live in `index.html`. Styles, interaction code, circuit animation and processor renders are in `edition/`. The screenshots and résumé live in `assets/`. Interactive dashboard demos are in `demos/`.
 
 ## Credits
 
-The processor, extension cutaway, Wazuh illustration and GPU were modelled in Blender. The live processor uses [Three.js](https://github.com/mrdoob/three.js) r188 for the camera and box geometry. A WebGL 2 shader renders the parts in one instanced draw. The geometry in `edition/processor.bin` has one 16-byte record per part. Seven little-endian signed 16-bit values store the centre, dimensions and bevel radius in units of 1/4096. The last two bytes select the material and layer.
+The processor, monitor, extension cutaway, server rack and GPU were modelled in Blender. The live processor uses [Three.js](https://github.com/mrdoob/three.js) r188 for the camera and box geometry. A WebGL 2 shader renders the parts in one instanced draw. The geometry in `edition/processor.bin` has one 16-byte record per part. Seven little-endian signed 16-bit values store the centre, dimensions and bevel radius in units of 1/4096. The last two bytes select the material and layer.
 
 [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) controls the replay. [Lenis](https://github.com/darkroomengineering/lenis) 1.3.32 runs on the GSAP clock for wheel scrolling on fine-pointer devices. Touch scrolling and dialog scrolling are native. With reduced motion, data saving or no WebGL 2, the site uses still renders. The site includes the licences for Three.js, Lenis, Inter Tight and IBM Plex Mono in `edition/`.
+
+The project scenes and case interactions live in `edition/exhibits.js`. The contact globe uses Canvas 2D and a point map sampled from the traffic demo in `demos/soc-traffic-map.html`. The paths out of Kuala Lumpur are illustrative.
 
 ### Additional assets
 

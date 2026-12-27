@@ -1,8 +1,10 @@
+import { portfolio, prepareStudy } from './exhibits.js'
 import { circuit } from './circuit.js'
 import Lenis from './lenis.js'
 const $ = (s) => document.querySelector(s),
   $$ = (s) => Array.from(document.querySelectorAll(s))
 const html = document.documentElement
+const gallery = portfolio()
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const board = circuit($('.board'))
 const teams = {
@@ -189,7 +191,7 @@ function setup() {
           )
           .to('.timeline', { opacity: 1, duration: 0.1 }, 0.9)
       }
-      for (const item of $$('.project,.job,.bio,.section-head,.exp h2,.profile .details,footer h2')) {
+      for (const item of $$('.project,.job,.bio,.section-head,.exp h2,footer h2')) {
         gsap.from(item, {
           y: 38,
           opacity: 0,
@@ -198,27 +200,7 @@ function setup() {
           scrollTrigger: { trigger: item, start: 'top 96%', once: true },
         })
       }
-      for (const item of $$('.project')) {
-        gsap.fromTo(
-          item.querySelector('.art'),
-          { '--inspect': '0%' },
-          {
-            '--inspect': '100%',
-            ease: 'none',
-            scrollTrigger: { trigger: item, start: 'top bottom', end: 'top 32%', scrub: 0.37 },
-          },
-        )
-      }
-      gsap.fromTo(
-        '.rack',
-        { yPercent: 14, rotation: -4 },
-        {
-          yPercent: -6,
-          rotation: 1,
-          ease: 'none',
-          scrollTrigger: { trigger: '.office', start: 'top bottom', end: 'bottom 8%', scrub: 0.54 },
-        },
-      )
+      gallery.scroll()
       gsap.fromTo(
         '.evidence',
         { y: 25 },
@@ -236,6 +218,7 @@ function setMotion(stop) {
   $('.motion').setAttribute('aria-pressed', String(!stop))
   $('.motion').textContent = stop ? 'Motion off' : 'Motion on'
   board.motion(stop)
+  gallery.motion(stop)
   if (paused) {
     animation?.revert()
     scroll?.destroy()
@@ -286,8 +269,10 @@ const sheet = $('#case'),
   view = $('#view'),
   article = $('article')
 const back = $('.return')
-let skillsOffset = 0
+let skillsOffset = 0,
+  cleanStudy
 function readCase(name, fromSkills = false) {
+  cleanStudy?.()
   const template = $('#case-' + name)
   article.replaceChildren(template.content.cloneNode(true))
   article.querySelector('h2').id = 'case-name'
@@ -303,6 +288,7 @@ function readCase(name, fromSkills = false) {
     heading.focus({ preventScroll: true })
   }
   sheet.scrollTop = 0
+  cleanStudy = prepareStudy(article, sheet)
 }
 for (const button of $$('[data-case]')) {
   button.setAttribute('aria-haspopup', 'dialog')
@@ -347,5 +333,9 @@ for (const modal of [sheet, view]) {
       modal.close()
   })
 }
-sheet.addEventListener('close', () => article.replaceChildren())
+sheet.addEventListener('close', () => {
+  cleanStudy?.()
+  cleanStudy = null
+  article.replaceChildren()
+})
 view.addEventListener('close', () => $('#view img').removeAttribute('src'))
