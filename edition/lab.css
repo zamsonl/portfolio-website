@@ -44,7 +44,8 @@
   margin: 0;
   padding: 0;
 }
-body {
+body,
+main {
   overflow-x: clip;
 }
 a,

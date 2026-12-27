@@ -187,30 +187,30 @@
               >Malware lab <svg><use href="#arr" /></svg
             ></strong>
             <span class="blurb"
-              >My first ransomware rule flagged routine overnight scans. I narrowed it to one folder of decoy
-              files.</span
+              >My first ransomware rule in Wazuh flagged routine overnight scans. The false alarms stopped
+              when I limited the rule to one folder of decoy files.</span
             >
           </button>
           <button class="project" id="research" data-case="aiqou">
             <span class="art" aria-hidden="true" data-scene="vsix"></span>
-            <span class="meta">Static analysis</span>
+            <span class="meta">VS Code extension</span>
             <strong
-              >Inside the aiqou extension <svg><use href="#arr" /></svg
+              >Malware analysis <svg><use href="#arr" /></svg
             ></strong>
             <span class="blurb"
-              >The download promised free AI models. Inside, I found a copy of Roo Code with an extra module
-              labelled “partner software”.</span
+              >The aiqou extension promised free access to paid AI models. I found code that could download
+              and run other programs in the background.</span
             >
           </button>
           <button class="project" id="incident" data-case="installer">
             <span class="art" aria-hidden="true" data-scene="trace"></span>
-            <span class="meta">Incident analysis</span>
+            <span class="meta">Windows forensics</span>
             <strong
-              >The fake Claude Code installer <svg><use href="#arr" /></svg
+              >Infostealer investigation <svg><use href="#arr" /></svg
             ></strong>
             <span class="blurb"
-              >The real installer finished in 11 seconds. Windows records showed an infostealer was still
-              running.</span
+              >A friend installed Claude Code from a fake site. Windows logs showed the malware kept running
+              for 91 seconds after setup finished.</span
             >
           </button>
           <button class="project" id="demos" data-case="dashboards">
@@ -220,8 +220,8 @@
               >SOC dashboards <svg><use href="#arr" /></svg
             ></strong>
             <span class="blurb"
-              >Follow a packet across the network, check the traffic map or open the alert console. All three
-              demos use simulated traffic.</span
+              >I built three dashboards with simulated network traffic. You can trace a single packet, map
+              connections or inspect an alert.</span
             >
           </button>
         </div>
@@ -237,8 +237,8 @@
                 >Ezforge <svg><use href="#arr" /></svg
               ></strong>
               <span class="blurb"
-                >A web application for retail sales, staff scheduling and payroll, built on Cloudflare
-                Workers.</span
+                >The owner tracked sales, shifts and pay by hand across several retail booths. I built a web
+                app to handle all three.</span
               >
             </button>
             <button class="project" id="workflow" data-case="models">
@@ -248,7 +248,8 @@
                 >Local AI <svg><use href="#arr" /></svg
               ></strong>
               <span class="blurb"
-                >I used a notebook GPU to run Qwen from my laptop without a local graphics card.</span
+                >I run Qwen on a GPU in Kaggle or Google Colab and use it from my laptop through a browser
+                or terminal.</span
               >
             </button>
           </div>
@@ -477,11 +478,11 @@
         <figcaption>Phishing awareness exercise at Palmgold</figcaption>
       </figure>
     </template>
-    <template id="case-aiqou" data-section="Static analysis">
-      <h2>Inside the aiqou extension</h2>
+    <template id="case-aiqou" data-section="VS Code extension">
+      <h2>Malware analysis</h2>
       <p>
-        A video promised free access to premium AI models in VS Code. The offer came with a file called
-        aiqou-1.0.25.vsix. I wanted to know what else I’d be installing.
+        A video advertised free access to paid AI models through a VS Code extension called aiqou.
+        I unpacked aiqou-1.0.25.vsix to see what it would install.
       </p>
       <div class="instrument package-view">
         <div data-scene="vsix" aria-hidden="true"></div>
@@ -491,31 +492,31 @@
         <div><strong>36.6 MB</strong><span class="micro">Extension bundle</span></div>
         <div><strong>37,309</strong><span class="micro">String table entries</span></div>
       </div>
-      <h3>What changed in this copy?</h3>
+      <h3>The “partner software” module</h3>
       <p>
-        Most of the code belonged to Roo Code, an open-source coding assistant. I decoded the string table and
-        compared the extension with the original project. One addition stood out. A module labelled “partner
-        software” could download and run another program in the background.
+        Most of the extension came from Roo Code, an open-source coding assistant. I decoded the string table
+        and compared the two versions. The aiqou copy had an extra module labelled “partner software” that
+        could download and run another program in the background.
       </p>
-      <h3>What I could confirm</h3>
+      <h3>What the code showed</h3>
       <p>
-        The extra module gave the repackaged extension the capabilities of a malware dropper. I found that
-        behaviour in the code without installing the extension or contacting its server.
+        The extension could act as a malware dropper. I confirmed that through static analysis, without
+        installing the extension or contacting its server.
       </p>
       <p>
-        The next program would depend on the server’s response. The package alone couldn’t tell me what anyone
-        received or how many people installed it.
+        Which program it downloaded would depend on the server’s response. The package alone couldn’t
+        tell me what users received or how many people installed the extension.
       </p>
       <a class="arrow" href="https://lnkd.in/p/gubMPtng" target="_blank" rel="noopener"
         >Read the audit on LinkedIn <svg><use href="#arr" /></svg
       ></a>
     </template>
-    <template id="case-installer" data-section="Incident analysis">
-      <h2>The fake Claude Code installer</h2>
+    <template id="case-installer" data-section="Windows forensics">
+      <h2>Infostealer investigation</h2>
       <p>
-        A friend followed a search result to a convincing copy of the Claude Code installation page. The
-        genuine app worked. When I reviewed the laptop’s Windows records, I found a second process running
-        alongside the installer.
+        A search result took a friend to a fake Claude Code download page. The genuine app installed and
+        worked. When I checked the Windows logs on their laptop, I found an infostealer running alongside
+        the installer.
       </p>
       <div class="instrument investigation">
         <div class="counter-line micro"><span>25 Nov 2026 · UTC+8</span><time>14:34:10</time></div>
@@ -535,13 +536,13 @@
         <p class="finding">The infostealer stops after 153 seconds.</p>
       </div>
       <p>
-        The infostealer started at 14:31:37. The genuine installer ran from 14:32:28 to 14:32:39. By the time
-        the app was ready, the infostealer still had 91 seconds left to run.
+        The infostealer started at 14:31:37, 51 seconds before the installer. The installation took 11
+        seconds, from 14:32:28 to 14:32:39. The infostealer kept running until 14:34:10.
       </p>
       <h3>What left the laptop?</h3>
       <p>
-        PowerShell sent about 9.6 MB during that Wi-Fi session. It had sent nothing on the previous 20 days.
-        That made data exposure likely, though the records couldn’t tell me exactly what went out.
+        PowerShell sent about 9.6 MB during that Wi-Fi session. It hadn’t sent any data in the previous
+        20 days. I suspected a data leak, but the logs didn’t show what PowerShell sent.
       </p>
       <p>I also found a backdoor and a fake browser extension on the laptop.</p>
       <a class="arrow" href="https://lnkd.in/p/gK6Cm9Tc" target="_blank" rel="noopener"
@@ -781,10 +782,10 @@
             reconstructed an infostealer’s runtime from Windows records.
           </p>
           <button class="arrow" data-read="aiqou">
-            Extension audit <svg><use href="#arr" /></svg>
+            VS Code extension audit <svg><use href="#arr" /></svg>
           </button>
           <button class="arrow" data-read="installer">
-            Installer investigation <svg><use href="#arr" /></svg>
+            Infostealer investigation <svg><use href="#arr" /></svg>
           </button>
         </div>
       </div>
