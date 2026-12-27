@@ -624,8 +624,6 @@
   object-fit: cover;
   object-position: center;
   border-radius: 0.5em;
-  filter: grayscale(1) contrast(1.11);
-  mix-blend-mode: multiply;
 }
 .badge-face strong {
   font-weight: 635;
