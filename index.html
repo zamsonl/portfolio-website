@@ -20,17 +20,14 @@
     <link rel="icon" href="edition/terminal.svg" />
     <link rel="preload" as="font" type="font/woff2" href="edition/grotesk.woff2" crossorigin />
     <link rel="preload" as="image" href="edition/purple.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="edition/lab.css" />
-    <link rel="stylesheet" href="edition/exhibits.css" />
+    <link rel="stylesheet" href="edition/lab.css?v=2" />
+    <link rel="stylesheet" href="edition/exhibits.css?v=2" />
     <script defer src="edition/gsap.min.js"></script>
     <script defer src="edition/ScrollTrigger.min.js"></script>
-    <script type="module" src="edition/lab.js"></script>
+    <script type="module" src="edition/lab.js?v=2"></script>
   </head>
   <body id="top">
     <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
-      <symbol id="arr" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
-      <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8" /></symbol>
-      <symbol id="right" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8" /></symbol>
       <symbol id="resume" viewBox="0 0 24 24">
         <path d="M6 2h8l5 5v15H5V2zm8 0v6h5M9 13h6M9 17h4" />
       </symbol>
@@ -72,13 +69,9 @@
       /></a>
       <nav aria-label="Main" id="navigation">
         <a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a
-        ><a href="assets/Zamson-Lim-Resume.pdf" target="_blank" rel="noopener"
-          >Résumé <svg><use href="#arr" /></svg
-        ></a>
+        ><a href="assets/Zamson-Lim-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </nav>
-      <a class="btn contact" href="#contact"
-        >Get in touch <svg><use href="#arr" /></svg
-      ></a>
+      <a class="btn contact" href="#contact">Get in touch</a>
       <button class="menu" aria-expanded="false" aria-label="Menu" aria-controls="navigation">
         <i></i><i></i>
       </button>
@@ -88,22 +81,18 @@
         <div class="viewport">
           <div class="scene wrap">
             <div class="headline">
-              <div class="kicker"><i></i>Cybersecurity researcher</div>
+              <div class="kicker">Cybersecurity researcher</div>
               <h1>Zamson Lim</h1>
               <div class="role" aria-live="polite">
-                <h2>Purple team<span> · </span>Malware research</h2>
+                <h2>Purple team<span> / </span>Malware research</h2>
                 <p>
                   I develop malware in an isolated lab, then write detection rules for the activity Wazuh
                   missed.
                 </p>
               </div>
               <div class="actions">
-                <a href="#work" class="btn primary"
-                  >View work <svg><use href="#down" /></svg
-                ></a>
-                <button data-case="lab" class="btn secondary">
-                  Malware lab <svg><use href="#arr" /></svg>
-                </button>
+                <a href="#work" class="btn primary">View work</a>
+                <button data-case="lab" class="btn secondary">Malware lab</button>
               </div>
             </div>
             <div class="device">
@@ -127,26 +116,17 @@
               </div>
             </div>
             <div class="replay">
-              <div class="kicker"><i></i>Detection engineering</div>
+              <div class="kicker">Detection engineering</div>
               <h2>A minute of<br />network traffic</h2>
               <p>
                 My lab sample checked in every ten seconds. Wazuh logged the first five connections and raised
                 an alert on the sixth.
               </p>
-              <div class="timeline" aria-label="Lab replay, six check-ins at ten-second intervals">
-                <div class="micro"><span>Lab replay</span><output>Wazuh alert</output></div>
-                <ol>
-                  <li>05s</li>
-                  <li>15s</li>
-                  <li>25s</li>
-                  <li>35s</li>
-                  <li>45s</li>
-                  <li>55s</li>
-                </ol>
+              <div class="timeline">
+                <div class="micro"><span>Check-ins</span><output>Wazuh alert</output></div>
+                <div data-scene="switches"></div>
               </div>
-              <button data-case="lab" class="arrow">
-                Read the lab case study <svg><use href="#arr" /></svg>
-              </button>
+              <button data-case="lab" class="btn primary">Read the lab case study</button>
             </div>
             <div class="dock">
               <div class="social">
@@ -164,9 +144,7 @@
                   ><svg><use href="#mail" /></svg
                 ></a>
               </div>
-              <a class="advance micro" href="#signal"
-                ><svg><use href="#down" /></svg>Scroll through the lab</a
-              >
+              <a class="advance micro" href="#signal">Scroll through the lab</a>
               <div class="location micro">
                 <svg><use href="#pin" /></svg>Kuala Lumpur, MY <time></time>
               </div>
@@ -183,9 +161,7 @@
           <button class="project" id="purple" data-case="lab">
             <span class="art" aria-hidden="true" data-scene="lab"></span>
             <span class="meta">Purple team</span>
-            <strong
-              >Malware lab <svg><use href="#arr" /></svg
-            ></strong>
+            <strong>Malware lab</strong>
             <span class="blurb"
               >My first ransomware rule in Wazuh flagged routine overnight scans. The false alarms stopped
               when I limited the rule to one folder of decoy files.</span
@@ -194,9 +170,7 @@
           <button class="project" id="research" data-case="aiqou">
             <span class="art" aria-hidden="true" data-scene="vsix"></span>
             <span class="meta">VS Code extension</span>
-            <strong
-              >Malware analysis <svg><use href="#arr" /></svg
-            ></strong>
+            <strong>Malware analysis</strong>
             <span class="blurb"
               >The aiqou extension promised free access to paid AI models. I found code that could download
               and run other programs in the background.</span
@@ -205,9 +179,7 @@
           <button class="project" id="incident" data-case="installer">
             <span class="art" aria-hidden="true" data-scene="trace"></span>
             <span class="meta">Windows forensics</span>
-            <strong
-              >Infostealer investigation <svg><use href="#arr" /></svg
-            ></strong>
+            <strong>Infostealer investigation</strong>
             <span class="blurb"
               >A friend installed Claude Code from a fake site. Windows logs showed the malware kept running
               for 91 seconds after setup finished.</span
@@ -216,9 +188,7 @@
           <button class="project" id="demos" data-case="dashboards">
             <span class="art" aria-hidden="true" data-scene="screens"></span>
             <span class="meta">Interactive demos</span>
-            <strong
-              >SOC dashboards <svg><use href="#arr" /></svg
-            ></strong>
+            <strong>SOC dashboards</strong>
             <span class="blurb"
               >I built three dashboards with simulated network traffic. You can trace a single packet, map
               connections or inspect an alert.</span
@@ -226,16 +196,13 @@
           </button>
         </div>
         <div class="more">
-          <button class="arrow expand" aria-controls="other" aria-expanded="false">
+          <button class="text-link expand" aria-controls="other" aria-expanded="false">
             More projects <span>+</span>
           </button>
           <div class="grid" id="other" hidden>
             <button class="project" id="projects" data-case="ezforge">
               <span class="art" aria-hidden="true" data-scene="store"></span>
-              <span class="meta">Web development</span
-              ><strong
-                >Ezforge <svg><use href="#arr" /></svg
-              ></strong>
+              <span class="meta">Web development</span><strong>Ezforge</strong>
               <span class="blurb"
                 >The owner tracked sales, shifts and pay by hand across several retail booths. I built a web
                 app to handle all three.</span
@@ -243,80 +210,39 @@
             </button>
             <button class="project" id="workflow" data-case="models">
               <span class="art" aria-hidden="true" data-scene="gpu"></span>
-              <span class="meta">Model hosting</span
-              ><strong
-                >Local AI <svg><use href="#arr" /></svg
-              ></strong>
+              <span class="meta">Model hosting</span><strong>Local AI</strong>
               <span class="blurb"
-                >I run Qwen on a GPU in Kaggle or Google Colab and use it from my laptop through a browser
-                or terminal.</span
+                >I run Qwen on a GPU in Kaggle or Google Colab and use it from my laptop through a browser or
+                terminal.</span
               >
             </button>
           </div>
         </div>
       </section>
       <section class="exp" id="experience">
-        <div class="wrap">
-          <div class="office">
-            <div>
-              <div class="kicker">Experience</div>
-              <h2>Building a SOC<br />at Palmgold</h2>
-            </div>
-            <div class="array" data-scene="rack" aria-hidden="true"></div>
+        <div class="wrap office">
+          <div class="office-heading">
+            <div class="kicker">Experience</div>
+            <h2>Building a SOC<br />at Palmgold</h2>
           </div>
+          <div
+            class="array"
+            data-scene="rack"
+            role="img"
+            aria-label="Wazuh monitoring FortiGate, Wi-Fi, Zeek and Windows logs"
+          ></div>
           <div class="job">
-            <div>
-              <h3>Network &amp; Security Administrator Intern</h3>
-              <p class="meta">May – August 2026 <b>/</b> Petaling Jaya</p>
-              <p>
-                Palmgold had a spare desktop and no central security monitoring. I proposed a security
-                operations centre to the head of IT, built it on that machine and ran it for four months.
-              </p>
-              <p>
-                When a firewall alert came in after hours, I checked the DHCP lease history to see which
-                device held that IP address at the time. That ruled out a false lead.
-              </p>
-              <button class="btn primary" data-case="palmgold">
-                Read the case study <svg><use href="#arr" /></svg>
-              </button>
-            </div>
-            <div class="evidence">
-              <div class="gallery" data-gallery>
-                <div class="rail" role="group" aria-label="SOC screenshots">
-                  <button aria-pressed="true">Traffic</button
-                  ><button aria-pressed="false">Threat hunting</button
-                  ><button aria-pressed="false">Chat alerts</button>
-                </div>
-                <div class="gallery-panes">
-                  <button class="zoom">
-                    <img
-                      loading="lazy"
-                      src="assets/soc-dashboard-thumb.jpg"
-                      data-full="assets/soc-dashboard.png"
-                      alt="Palmgold traffic overview"
-                    /></button
-                  ><button class="zoom" hidden>
-                    <img
-                      loading="lazy"
-                      src="assets/wazuh-hunting-thumb.jpg"
-                      data-full="assets/wazuh-hunting-full.png"
-                      alt="Threat hunting in Wazuh"
-                    /></button
-                  ><button class="zoom" hidden>
-                    <img
-                      loading="lazy"
-                      src="assets/soc-bot-thumb.jpg"
-                      data-full="assets/soc-bot-full.png"
-                      alt="Alert bot messages from the SOC"
-                    />
-                  </button>
-                </div>
-              </div>
-              <div class="stats">
-                <div><strong>80+</strong>Windows endpoints</div>
-                <div><strong>13+</strong>Wazuh alert threshold for chat</div>
-              </div>
-            </div>
+            <h3>Network &amp; Security Administrator Intern</h3>
+            <p class="meta">May – August 2026 <b>/</b> Petaling Jaya</p>
+            <p>
+              Palmgold had a spare desktop and no central security monitoring. I proposed a security
+              operations centre to the head of IT, built it on that machine and ran it for four months.
+            </p>
+            <p>
+              When a firewall alert came in after hours, I checked the DHCP lease history to see which device
+              held that IP address at the time. That ruled out a false lead.
+            </p>
+            <button class="btn primary" data-case="palmgold">Read the case study</button>
           </div>
         </div>
       </section>
@@ -342,15 +268,9 @@
               </p>
             </div>
             <div class="details">
-              <button id="skills" data-case="skills">
-                Technical skills <svg><use href="#arr" /></svg>
-              </button>
-              <button data-case="training">
-                Certificates <svg><use href="#arr" /></svg>
-              </button>
-              <a download href="assets/Zamson-Lim-Resume.pdf"
-                >Download résumé <svg><use href="#down" /></svg
-              ></a>
+              <button id="skills" data-case="skills">Technical skills</button>
+              <button data-case="training">Certificates</button>
+              <a download href="assets/Zamson-Lim-Resume.pdf">Download résumé</a>
             </div>
           </div>
         </div>
@@ -371,14 +291,14 @@
                 alt="Zamson Lim"
               />
               <strong>Zamson Lim</strong><span class="discipline">Cybersecurity researcher</span>
-              <span class="pass-foot"><i></i><span class="flip-sign">Flip ↻</span></span>
+              <span class="pass-foot"><i></i><span class="flip-sign">Flip</span></span>
             </span>
             <span class="badge-face reverse">
               <span class="pass-top">Kuala Lumpur, MY</span>
               <svg viewBox="0 0 188 142" class="print" aria-hidden="true"></svg>
               <strong>Purple team</strong>
               <span class="discipline">Malware research &amp; detection engineering</span>
-              <span class="pass-foot"><i></i><span class="flip-sign">Flip ↻</span></span>
+              <span class="pass-foot"><i></i><span class="flip-sign">Flip</span></span>
             </span>
           </button>
         </div>
@@ -387,31 +307,24 @@
     <footer id="contact">
       <canvas class="wave" aria-hidden="true"></canvas>
       <div class="wrap">
-        <div class="kicker"><i></i> Open to graduate roles</div>
+        <div class="kicker">Open to graduate roles</div>
         <h2>Contact</h2>
-        <a class="email" href="mailto:zamsonlim@gmail.com"
-          >zamsonlim@gmail.com <svg><use href="#arr" /></svg
-        ></a>
+        <a class="email" href="mailto:zamsonlim@gmail.com">zamsonlim@gmail.com</a>
         <div class="end">
           <span class="micro">© 2026 Zamson Lim</span>
-          <a href="https://github.com/zamsonl" target="_blank" rel="noopener"
-            >GitHub <svg><use href="#arr" /></svg
-          ></a>
+          <a href="https://github.com/zamsonl" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.linkedin.com/in/zamson-lim-b16617374/" target="_blank" rel="noopener"
-            >LinkedIn <svg><use href="#arr" /></svg
-          ></a>
+            >LinkedIn</a
+          >
           <button class="motion" aria-label="Motion" aria-pressed="true">Motion on</button>
-          <a class="back" href="#top"
-            >Back to top <svg><use href="#down" /></svg
-          ></a>
+          <a class="back" href="#top">Back to top</a>
         </div>
       </div>
     </footer>
     <dialog data-lenis-prevent id="case" aria-labelledby="case-name">
       <div class="bar">
-        <button class="return" hidden>
-          <svg><use href="#arr" /></svg> Skills</button
-        ><span class="micro"></span><button aria-label="Close case" class="close" autofocus></button>
+        <button class="return" hidden>Back to skills</button><span class="micro"></span
+        ><button aria-label="Close case" class="close" autofocus></button>
         <div class="read-meter" aria-hidden="true"></div>
       </div>
       <article></article>
@@ -430,9 +343,9 @@
         <div class="counter-line">
           <strong>Network check-ins</strong><span class="micro" data-count>Wazuh alert</span>
         </div>
-        <div data-scene="beats"></div>
+        <div data-scene="switches"></div>
         <div class="counter-line">
-          <span class="micro">60-second window</span><button class="replay-pulse">Replay ↻</button>
+          <span class="micro">60-second window</span><button class="replay-pulse">Replay</button>
         </div>
       </section>
       <p>
@@ -481,8 +394,8 @@
     <template id="case-aiqou" data-section="VS Code extension">
       <h2>Malware analysis</h2>
       <p>
-        A video advertised free access to paid AI models through a VS Code extension called aiqou.
-        I unpacked aiqou-1.0.25.vsix to see what it would install.
+        A video advertised free access to paid AI models through a VS Code extension called aiqou. I unpacked
+        aiqou-1.0.25.vsix to see what it would install.
       </p>
       <div class="instrument package-view">
         <div data-scene="vsix" aria-hidden="true"></div>
@@ -504,19 +417,19 @@
         installing the extension or contacting its server.
       </p>
       <p>
-        Which program it downloaded would depend on the server’s response. The package alone couldn’t
-        tell me what users received or how many people installed the extension.
+        Which program it downloaded would depend on the server’s response. The package alone couldn’t tell me
+        what users received or how many people installed the extension.
       </p>
-      <a class="arrow" href="https://lnkd.in/p/gubMPtng" target="_blank" rel="noopener"
-        >Read the audit on LinkedIn <svg><use href="#arr" /></svg
-      ></a>
+      <a class="text-link" href="https://lnkd.in/p/gubMPtng" target="_blank" rel="noopener"
+        >Read the audit on LinkedIn</a
+      >
     </template>
     <template id="case-installer" data-section="Windows forensics">
       <h2>Infostealer investigation</h2>
       <p>
         A search result took a friend to a fake Claude Code download page. The genuine app installed and
-        worked. When I checked the Windows logs on their laptop, I found an infostealer running alongside
-        the installer.
+        worked. When I checked the Windows logs on their laptop, I found an infostealer running alongside the
+        installer.
       </p>
       <div class="instrument investigation">
         <div class="counter-line micro"><span>25 Nov 2026 · UTC+8</span><time>14:34:10</time></div>
@@ -541,13 +454,13 @@
       </p>
       <h3>What left the laptop?</h3>
       <p>
-        PowerShell sent about 9.6 MB during that Wi-Fi session. It hadn’t sent any data in the previous
-        20 days. I suspected a data leak, but the logs didn’t show what PowerShell sent.
+        PowerShell sent about 9.6 MB during that Wi-Fi session. It hadn’t sent any data in the previous 20
+        days. I suspected a data leak, but the logs didn’t show what PowerShell sent.
       </p>
       <p>I also found a backdoor and a fake browser extension on the laptop.</p>
-      <a class="arrow" href="https://lnkd.in/p/gK6Cm9Tc" target="_blank" rel="noopener"
-        >Read the investigation on LinkedIn <svg><use href="#arr" /></svg
-      ></a>
+      <a class="text-link" href="https://lnkd.in/p/gK6Cm9Tc" target="_blank" rel="noopener"
+        >Read the investigation on LinkedIn</a
+      >
     </template>
     <template id="case-ezforge" data-section="Client work">
       <h2>Ezforge</h2>
@@ -560,7 +473,6 @@
           <span style="--row: 0"></span><span style="--row: 1"></span><span style="--row: 2"></span
           ><span style="--row: 3"></span><span style="--row: 4"></span><span style="--row: 5"></span>
         </div>
-        <div class="pipeline"><span>Shifts</span><i></i><span>Payroll</span><i></i><span>Payslips</span></div>
       </div>
       <figure>
         <button class="zoom">
@@ -584,8 +496,7 @@
         through a browser or terminal.
       </p>
       <div class="instrument inference">
-        <div data-scene="gpu" aria-hidden="true"></div>
-        <div class="pipeline"><span>Qwen</span><i></i><span>Ollama</span><i></i><span>Chat client</span></div>
+        <div data-scene="gpu"></div>
       </div>
       <p>
         The notebooks handle setup and model loading, with an authenticated gateway and a Cloudflare tunnel
@@ -601,9 +512,9 @@
         I use Claude Code and Kiro to explore implementation choices and investigate bugs. I check changes
         against the test suite and the running application.
       </p>
-      <a class="arrow" href="https://github.com/zamsonl/no-gpu-local-ai" target="_blank" rel="noopener"
-        >no-gpu-local-ai on GitHub <svg><use href="#arr" /></svg
-      ></a>
+      <a class="text-link" href="https://github.com/zamsonl/no-gpu-local-ai" target="_blank" rel="noopener"
+        >no-gpu-local-ai on GitHub</a
+      >
     </template>
     <template id="case-dashboards" data-section="Data visualisation">
       <h2>SOC dashboards</h2>
@@ -620,44 +531,48 @@
           <div>
             <a class="demo" href="demos/soc-packet-highway.html" target="_blank" rel="noopener"
               ><img loading="lazy" src="assets/packet-highway.jpg" alt="Packet Highway dashboard" /><span
-                >Open demo <svg><use href="#arr" /></svg></span
-            ></a>
+                >Open demo</span
+              ></a
+            >
             <a
-              class="arrow"
+              class="text-link"
               href="https://github.com/zamsonl/portfolio-website/blob/main/demos/soc-packet-highway.html"
               target="_blank"
               rel="noopener"
-              >Source code <svg><use href="#arr" /></svg
-            ></a>
+              >Source code</a
+            >
           </div>
           <div hidden>
             <a class="demo" href="demos/soc-traffic-map.html?demo=1" target="_blank" rel="noopener"
               ><img loading="lazy" src="assets/traffic-map.jpg" alt="SOC Traffic Map dashboard" /><span
-                >Open demo <svg><use href="#arr" /></svg></span
-            ></a>
+                >Open demo</span
+              ></a
+            >
             <a
-              class="arrow"
+              class="text-link"
               href="https://github.com/zamsonl/portfolio-website/blob/main/demos/soc-traffic-map.html"
               target="_blank"
               rel="noopener"
-              >Source code <svg><use href="#arr" /></svg
-            ></a>
+              >Source code</a
+            >
           </div>
           <div hidden>
             <a class="demo" href="demos/soc-alert-console.html?demo=1" target="_blank" rel="noopener"
               ><img loading="lazy" src="assets/alert-console.jpg" alt="SOC Alert Console dashboard" /><span
-                >Open demo <svg><use href="#arr" /></svg></span
-            ></a>
+                >Open demo</span
+              ></a
+            >
             <a
-              class="arrow"
+              class="text-link"
               href="https://github.com/zamsonl/portfolio-website/blob/main/demos/soc-alert-console.html"
               target="_blank"
               rel="noopener"
-              >Source code <svg><use href="#arr" /></svg
-            ></a>
+              >Source code</a
+            >
           </div>
-        </div></div
-    ></template>
+        </div>
+      </div></template
+    >
     <template id="case-palmgold" data-section="Experience / Palmgold">
       <h2>Building the SOC at Palmgold</h2>
       <p>
@@ -683,22 +598,12 @@
           </div>
         </div>
       </div>
-      <div class="chart numbers">
-        <div><strong>80+</strong><span class="micro">Windows PCs</span></div>
-        <div><strong>13+</strong><span class="micro">Alert level for chat</span></div>
-      </div>
       <h3>Collecting the logs</h3>
       <p>
         I set up Wazuh and OpenSearch on a Proxmox host in the office. I mirrored traffic to Zeek over SPAN
         ports and deployed Wazuh agents through Group Policy. The installer logged its result on each PC and
         could run again without installing a second copy.
       </p>
-      <figure>
-        <button class="zoom">
-          <img src="assets/soc-dashboard.png" loading="lazy" alt="Traffic overview in the Palmgold SOC" />
-        </button>
-        <figcaption>Traffic overview</figcaption>
-      </figure>
       <h3>Why some Zeek alerts were missing</h3>
       <p>
         Zeek alerts were on disk, but a field mapping error kept them out of OpenSearch. The bulk request
@@ -754,9 +659,7 @@
           <p class="tools">
             FortiGate, Aruba, Active Directory, Group Policy, Proxmox, Windows Server and Linux
           </p>
-          <button class="arrow" data-read="palmgold">
-            Palmgold SOC <svg><use href="#arr" /></svg>
-          </button>
+          <button class="text-link" data-read="palmgold">Palmgold SOC</button>
         </div>
       </div>
       <div class="skill">
@@ -768,9 +671,7 @@
             alerts against decoy files.
           </p>
           <p class="tools">C++, Python, Rust and Windows VMs</p>
-          <button class="arrow" data-read="lab">
-            Malware lab <svg><use href="#arr" /></svg>
-          </button>
+          <button class="text-link" data-read="lab">Malware lab</button>
         </div>
       </div>
       <div class="skill">
@@ -781,12 +682,8 @@
             I compared a repackaged VS Code extension with its original source. In a separate investigation, I
             reconstructed an infostealer’s runtime from Windows records.
           </p>
-          <button class="arrow" data-read="aiqou">
-            VS Code extension audit <svg><use href="#arr" /></svg>
-          </button>
-          <button class="arrow" data-read="installer">
-            Infostealer investigation <svg><use href="#arr" /></svg>
-          </button>
+          <button class="text-link" data-read="aiqou">VS Code extension audit</button>
+          <button class="text-link" data-read="installer">Infostealer investigation</button>
         </div>
       </div>
       <div class="skill">
@@ -797,9 +694,7 @@
             I built three dashboards in JavaScript with D3.js and Three.js. For Ezforge I wrote payroll tests
             and handled permissions on Cloudflare Workers with D1 and R2.
           </p>
-          <button class="arrow" data-read="dashboards">
-            Dashboard demos <svg><use href="#arr" /></svg>
-          </button>
+          <button class="text-link" data-read="dashboards">Dashboard demos</button>
         </div>
       </div>
       <div class="skill">
@@ -807,9 +702,7 @@
         <div>
           <h3>Model hosting</h3>
           <p>I built browser and terminal clients for Qwen, served by Ollama on Kaggle and Google Colab.</p>
-          <button class="arrow" data-read="models">
-            Local AI <svg><use href="#arr" /></svg>
-          </button>
+          <button class="text-link" data-read="models">Local AI</button>
         </div>
       </div>
     </template>
@@ -854,12 +747,12 @@
               />
             </button>
             <a
-              class="arrow"
+              class="text-link"
               target="_blank"
               rel="noopener"
               href="https://www.credly.com/badges/7cf5cf93-d526-4292-83e8-bc2370ca5267"
-              >Verify on Credly <svg><use href="#arr" /></svg
-            ></a>
+              >Verify on Credly</a
+            >
           </div>
           <div hidden>
             <h3>Red Hat System Administration II</h3>
@@ -872,14 +765,15 @@
               />
             </button>
             <a
-              class="arrow"
+              class="text-link"
               target="_blank"
               rel="noopener"
               href="https://www.credly.com/badges/de7ab529-d7da-4449-8a4f-2e252888b4da"
-              >Verify on Credly <svg><use href="#arr" /></svg
-            ></a>
+              >Verify on Credly</a
+            >
           </div>
-        </div></div
-    ></template>
+        </div>
+      </div></template
+    >
   </body>
 </html>

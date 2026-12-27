@@ -6,7 +6,7 @@ const many = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
 const img = (src) => '<img loading="lazy" draggable="false" alt="" src="' + src + '">'
 const svg = (viewBox, body) => '<svg aria-hidden="true" viewBox="' + viewBox + '">' + body + '</svg>'
 const layers = (name) =>
-  '<span class="layers">' + many(3, (i) => img('edition/' + name + i + '.webp')) + '</span>'
+  '<span class="layers">' + many(3, (i) => img('edition/' + name + i + '.webp?v=2')) + '</span>'
 const railLabels = ['Infostealer', 'Genuine installer']
 
 function terminal() {
@@ -102,13 +102,60 @@ function trace() {
   )
 }
 
-function beats() {
-  const d = 'M0 69 ' + many(6, (i) => 'H' + (i * 100 + 28) + 'l10 -8 6 12 6 -55 7 77 6 -32 9 6 ') + 'H600'
+// Six switches share the same two rendered sheets. The deck stays fixed as the caps move.
+function switches() {
   return (
-    svg('0 0 600 112', '<path d="' + d + '"/><path class="beat-line" pathLength="1" d="' + d + '"/>') +
-    '<ol>' +
-    many(6, (i) => '<li>' + i + '5s</li>') +
-    '</ol>'
+    '<div class="checkins" role="group" aria-label="Select a check-in in the 60-second replay">' +
+    many(
+      6,
+      (i) =>
+        '<button type="button" style="--index:' +
+        i +
+        '" aria-pressed="false" aria-label="Check-in ' +
+        (i + 1) +
+        ' at ' +
+        (10 * i + 5) +
+        ' seconds"></button>',
+    ) +
+    '</div>'
+  )
+}
+
+export function checkins(root, output, select) {
+  const keys = list(root, '.checkins button')
+  keys.forEach((key, index) => key.addEventListener('click', () => select(index + 1)))
+  return (count) => {
+    keys.forEach((key, i) => {
+      key.classList.toggle('lit', i < count)
+      key.setAttribute('aria-pressed', String(i === count - 1))
+    })
+    output.textContent = count === 6 ? 'Wazuh alert' : count + ' of 6'
+    output.classList.toggle('alert', count === 6)
+  }
+}
+
+const tools = [
+  ['Qwen', 'edition/qwen-mark.svg'],
+  ['Ollama', 'edition/ollama-mark.svg'],
+  ['Kaggle', 'edition/kaggle-mark.svg'],
+  ['Colab', 'edition/colab-mark.svg'],
+  ['Claude Code', 'edition/claude-mark.svg'],
+  ['Kiro', 'assets/kiro-logo-transparent.svg'],
+  ['Bionic', 'assets/bionic.png'],
+  ['Bonsai', 'assets/bonsai.svg'],
+]
+function gpu() {
+  const marks = tools
+    .map(([name, src]) => '<span title="' + name + '">' + img(src) + '<span>' + name + '</span></span>')
+    .join('')
+  return (
+    '<span class="board-gpu">' +
+    img('edition/gpu0.webp') +
+    rotor() +
+    rotor() +
+    '</span><span class="tool-marks">' +
+    marks +
+    '</span>'
   )
 }
 
@@ -116,9 +163,9 @@ const graphics = {
   lab: terminal,
   vsix: () => layers('module'),
   rack: network,
-  beats,
+  switches,
   trace,
-  gpu: () => '<span class="board-gpu">' + img('edition/gpu0.webp') + rotor() + rotor() + '</span>',
+  gpu,
   store: () => '<span class="store-window">' + img('assets/ezforge-january-2027.png') + '<i></i></span>',
   screens: () =>
     '<span class="display-stack">' +
@@ -232,22 +279,21 @@ function bindIncident(root, context) {
 
 function bindReplay(root, context) {
   const block = q(root, '.pulse-demo'),
-    btn = q(block, 'button'),
-    output = q(block, '[data-count]')
-  const ticks = list(block, 'li')
-  let tween,
-    t = 0
-  function paint() {
-    const count = Math.floor((t + 5) / 10)
-    output.textContent = count === 6 ? 'Wazuh alert' : count + ' / 6 events'
-    ticks.forEach((tick, i) => tick.classList.toggle('hit', i < count))
-    block.style.setProperty('--played', t / 60)
+    btn = q(block, '.replay-pulse')
+  let tween, count
+  const paint = checkins(block, q(block, '[data-count]'), (value) => {
+    tween?.kill()
+    step(value)
+  })
+  function step(value) {
+    if (count === value) return
+    count = value
+    paint(count)
+    if (!canMove()) btn.textContent = count === 6 ? 'Start over' : 'Next event'
   }
   function restart() {
     if (!canMove()) {
-      t = t >= 55 ? 5 : t + 10
-      btn.textContent = t >= 55 ? 'Start over' : 'Next event'
-      paint()
+      step(count === 6 ? 1 : count + 1)
       return
     }
     tween?.kill()
@@ -258,19 +304,14 @@ function bindReplay(root, context) {
         duration: 3.25,
         ease: 'none',
         onUpdate() {
-          t = clock.now
-          paint()
+          step(Math.floor((clock.now + 5) / 10))
         },
       })
     })
   }
   btn.addEventListener('click', restart)
   if (canMove()) restart()
-  else {
-    t = 60
-    paint()
-    btn.textContent = 'Start over'
-  }
+  else step(6)
 }
 
 export function prepareStudy(root, sheet) {
@@ -393,6 +434,7 @@ export function portfolio() {
             break
           case 'gpu':
             tl.from(q(art, '.board-gpu'), { xPercent: 33, rotation: 14, rotationY: -25 })
+              .from(list(art, '.tool-marks > span'), { yPercent: 80, opacity: 0, stagger: 0.04 }, 0.05)
             break
           case 'store':
             tl.from(q(art, '.store-window'), { yPercent: 42, rotate: 5 })

@@ -6,11 +6,11 @@
 
 Select Red team, Purple team or Blue team to explore offensive security, malware research and detection engineering. Each view links to the relevant case study. Drag the processor to turn it. Its four layers separate on scroll and the front indicators light up as each connection arrives.
 
-Scroll through the lab replay to see six check-ins lead to a Wazuh alert. It illustrates a one-minute lab observation. No executable samples or live monitoring are involved. Reduced motion and the footer motion control disable the pinned replay. The same timeline is available in the Malware lab case study.
+Scroll through the lab replay or press a timestamp to see six check-ins lead to a Wazuh alert. The replay illustrates a one-minute lab observation. With reduced motion enabled, open the Malware lab case study and select a timestamp or step through the events manually.
 
 The four security cases cover the malware lab, a VS Code extension audit, an installer investigation and interactive SOC dashboards. The dashboards use simulated data. Open More projects for the Ezforge application and local AI experiments.
 
-Use the timeline in the installer investigation to compare the two processes second by second. The extension audit opens into a cutaway of the package. In Experience, choose a view to see the original SOC screenshots. Click the pass in About to turn it over.
+Use the timeline in the installer investigation to compare the two processes second by second. The extension audit opens into a cutaway of the package. The Palmgold case study covers network, firewall and Windows logs. Click the pass in About to turn it over.
 
 ## Site files
 
@@ -25,6 +25,10 @@ The processor, monitor, extension cutaway, server rack and GPU were modelled in 
 The project scenes and case interactions live in `edition/exhibits.js`. The contact globe uses Canvas 2D and a point map sampled from the traffic demo in `demos/soc-traffic-map.html`. The paths out of Kuala Lumpur are illustrative.
 
 ### Additional assets
+
+The six keys use three Blender renders. `deck.webp` holds the chassis. The buttons each show a slice of `trace-on.webp` and `trace-off.webp` so they can light up and move independently.
+
+The Qwen, Ollama and Claude marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons). The Kaggle mark comes from [Devicon](https://github.com/devicons/devicon/tree/master/icons/kaggle). Both MIT licences are included in `edition/`. The [Google Colab logo](https://commons.wikimedia.org/wiki/File:Google_Colaboratory_SVG_Logo.svg) comes from Wikimedia Commons.
 
 Host Grotesk and JetBrains Mono are self-hosted with licences in `assets/fonts/`. The monitoring section uses the [Wazuh logo](https://wazuh.com/uploads/2026/06/wazuh-logo-square.png) and the [Proxmox media kit](https://proxmox.com/en/about/company-details/media-kit).
 

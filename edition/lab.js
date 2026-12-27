@@ -1,4 +1,4 @@
-import { portfolio, prepareStudy } from './exhibits.js'
+import { portfolio, prepareStudy, checkins } from './exhibits.js?v=2'
 import { circuit } from './circuit.js'
 import Lenis from './lenis.js'
 const $ = (s) => document.querySelector(s),
@@ -83,9 +83,9 @@ function select(name) {
   theme(name)
   const [team, field, description, title, id] = teams[name]
   $$('.teams button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.focus === name)))
-  $('.role h2').innerHTML = team + '<span> · </span>' + field
+  $('.role h2').innerHTML = team + '<span> / </span>' + field
   $('.role p').textContent = description
-  $('.secondary').firstChild.textContent = title + ' '
+  $('.secondary').textContent = title
   $('.secondary').dataset.case = id
   if (!paused) {
     $('.role').animate(
@@ -113,18 +113,25 @@ document.addEventListener('keydown', (e) => {
     menu.focus()
   }
 })
-const events = $$('.timeline li')
+const showCheckins = checkins($('.timeline'), $('.timeline output'), (count) => {
+  shown = count
+  showCheckins(count)
+  theme(eventTeam(count))
+  present()
+})
+function eventTeam(count) {
+  return count === 6 ? 'blue' : count > 2 ? 'purple' : 'red'
+}
 let shown = -1
 function update(progress) {
   position = progress
   const count = Math.max(0, Math.min(6, Math.floor((progress - 0.39) * 12)))
   if (count !== shown) {
-    events.forEach((li, i) => li.classList.toggle('lit', i < count))
-    $('output').textContent = count === 6 ? 'Wazuh alert' : count + ' / 6 events'
+    showCheckins(count)
     shown = count
   }
   const auto = progress > 0.25
-  theme(!auto ? chosen : count === 6 ? 'blue' : count > 2 ? 'purple' : 'red')
+  theme(auto ? eventTeam(count) : chosen)
   present()
   if (machine) {
     const fraction = Math.min(1, progress * 5)
@@ -161,6 +168,7 @@ function setup() {
             end: 'bottom bottom',
             scrub: scroll ? 0.2 : 0.32,
             invalidateOnRefresh: true,
+            onRefresh: (trigger) => update(trigger.progress),
           },
           onUpdate: () => update(t.progress()),
         })
@@ -189,6 +197,11 @@ function setup() {
             { yPercent: compact ? 0 : -50, autoAlpha: 1, y: 0, duration: 0.2 },
             0.32,
           )
+          .from(
+            '.timeline [data-scene]',
+            { rotationX: 38, y: 24, scale: 0.86, duration: 0.16, ease: 'power2.out' },
+            0.32,
+          )
           .to('.timeline', { opacity: 1, duration: 0.1 }, 0.9)
       }
       for (const item of $$('.project,.job,.bio,.section-head,.exp h2,footer h2')) {
@@ -201,14 +214,6 @@ function setup() {
         })
       }
       gallery.scroll()
-      gsap.fromTo(
-        '.evidence',
-        { y: 25 },
-        {
-          y: -12,
-          scrollTrigger: { trigger: '.job', start: 'top bottom', end: 'bottom 25%', scrub: 0.4 },
-        },
-      )
     },
   )
 }
